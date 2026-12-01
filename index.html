@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPLIT SECOND — High-Pressure Decision Arena</title>
+  <style>
+    :root {
+      --bg-deep: #070b14;
+      --bg-panel: #0f172a;
+      --bg-card: #162036;
+      --bg-card-hover: #1e2c4a;
+      --bg-elevated: #1c2942;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --crimson: #ef4444;
+      --crimson-bg: rgba(239, 68, 68, 0.15);
+      --violet: #8b5cf6;
+      --violet-bg: rgba(139, 92, 246, 0.15);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.11), transparent 36%),
+        var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      display: block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-tab {
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(139, 92, 246, 0.22));
+      color: #fff;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      box-shadow: 0 2px 10px rgba(6, 182, 212, 0.15);
+    }
+
+    .sound-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .sound-btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Setup Layout */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(22, 32, 54, 0.94));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--cyan-bright);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      max-width: 740px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Mode Selector Cards */
+    .mode-cards {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .mode-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .mode-card.selected {
+      background: rgba(6, 182, 212, 0.11);
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.2), 0 8px 20px -8px rgba(6, 182, 212, 0.35);
+    }
+
+    .mode-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .mode-card.selected .mode-radio {
+      border-color: var(--cyan-bright);
+    }
+
+    .mode-card.selected .mode-radio::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
+    }
+
+    .mode-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rec-tag {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mode-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Player Inputs */
+    .players-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .players-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
+    }
+
+    /* Option Pills (Timer, Rounds, Category) */
+    .chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .chip-btn.selected {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: var(--cyan-bright);
+      color: #fff;
+    }
+
+    .chip-main {
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: block;
+    }
+
+    .chip-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-btn {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .cat-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .cat-btn.selected {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: #a78bfa;
+      color: #fff;
+    }
+
+    .cat-count {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+    }
+
+    .switch-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      background: rgba(6, 182, 212, 0.18);
+      color: var(--cyan-bright);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      white-space: nowrap;
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .primary-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px -5px rgba(6, 182, 212, 0.6);
+    }
+
+    .primary-cta:active {
+      transform: translateY(0);
+    }
+
+    /* Active Game HUD */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .hud-round {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .round-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan-bright);
+      font-weight: 800;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+    }
+
+    .cat-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .scoreboard-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill.active-turn {
+      border-color: var(--cyan-bright);
+      background: rgba(6, 182, 212, 0.14);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.22);
+    }
+
+    .score-val {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--cyan-bright);
+    }
+
+    .quit-btn {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .quit-btn:hover {
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    /* Arena Stage Card */
+    .stage-card {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-card.danger-pulse {
+      border-color: rgba(239, 68, 68, 0.75);
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.25);
+    }
+
+    /* Timer Strip */
+    .timer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+
+    .turn-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.24), rgba(37, 99, 235, 0.2));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .clock-readout {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--cyan-bright);
+      letter-spacing: -0.02em;
+      transition: color 0.15s;
+    }
+
+    .clock-readout.warn {
+      color: var(--amber);
+    }
+
+    .clock-readout.critical {
+      color: var(--crimson);
+      animation: pulseScale 0.45s infinite alternate;
+    }
+
+    @keyframes pulseScale {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #06b6d4, #22d3ee);
+      border-radius: 99px;
+      transition: background 0.2s ease;
+    }
+
+    .timer-fill.warn {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .timer-fill.critical {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+
+    /* Scenario Content */
+    .scenario-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .scenario-context {
+      font-size: 1.03rem;
+      line-height: 1.62;
+      color: #e2e8f0;
+      background: rgba(7, 11, 20, 0.65);
+      border-left: 4px solid var(--cyan);
+      padding: 15px 18px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 20px;
+    }
+
+    /* Briefing Gate */
+    .briefing-box {
+      text-align: center;
+      padding: 22px 16px 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .briefing-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -10px rgba(6, 182, 212, 0.4);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--cyan-bright);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Handoff Screen (2P Blind Duel) */
+    .handoff-box {
+      text-align: center;
+      padding: 28px 18px;
+      background: rgba(6, 182, 212, 0.07);
+      border: 1.5px dashed rgba(34, 211, 238, 0.45);
+      border-radius: var(--radius-md);
+      margin-top: 10px;
+    }
+
+    .handoff-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--cyan-bright);
+    }
+
+    .handoff-sub {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    /* Debrief / Reveal Styles */
+    .reveal-option {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 10px;
+    }
+
+    .reveal-option.tier-optimal {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .reveal-option.tier-good {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: rgba(6, 182, 212, 0.06);
+    }
+
+    .reveal-option.tier-trap {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.07);
+    }
+
+    .reveal-option.tier-blunder {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.06);
+    }
+
+    .reveal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tier-badge {
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .tier-optimal .tier-badge { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .tier-good .tier-badge { background: rgba(6, 182, 212, 0.22); color: #22d3ee; }
+    .tier-trap .tier-badge { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .tier-blunder .tier-badge { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+
+    .picks-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .player-pick-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #fff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .player-pick-chip.p2 {
+      background: #c4b5fd;
+      color: #1e1b4b;
+    }
+
+    .reveal-why {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .timeout-alert {
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--crimson-bg);
+      border: 1.5px solid rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .rule-callout {
+      margin-top: 16px;
+      margin-bottom: 18px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+
+    .rule-callout-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #c4b5fd;
+      margin-bottom: 4px;
+    }
+
+    .rule-callout-text {
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    /* Match Summary Screen */
+    .winner-hero {
+      text-align: center;
+      padding: 28px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.18));
+      border: 1.5px solid var(--border-strong);
+      margin-bottom: 20px;
+    }
+
+    .profile-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .profile-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stat-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-cell {
+      background: var(--bg-card);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-cell-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-cell-lbl {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .coach-tip {
+      background: rgba(6, 182, 212, 0.09);
+      border-left: 3px solid var(--cyan-bright);
+      padding: 11px 13px;
+      border-radius: 0 9px 9px 0;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    /* Spot-Check Custom Dilemma Tool */
+    .preset-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .preset-chip {
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      transition: all 0.15s;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--cyan-bright);
+      color: #fff;
+    }
+
+    .factor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .factor-q {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .factor-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .factor-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .factor-btn.active {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: var(--cyan-bright);
+      color: #fff;
+    }
+
+    /* Mental Rules Cards */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .rule-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--cyan-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rule-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .rule-example {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      border-left: 3px solid var(--violet);
+    }
+
+    .kbd-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--cyan-bright);
+      background: var(--bg-card-hover);
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('arena')">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">SPLIT SECOND</span>
+          <span class="brand-sub">Anti-Hesitation &amp; High-Pressure Trainer</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Sections">
+        <button class="nav-tab active" data-tab="arena" onclick="switchTab('arena')">Play Arena</button>
+        <button class="nav-tab" data-tab="spotcheck" onclick="switchTab('spotcheck')">Live Dilemma Timer</button>
+        <button class="nav-tab" data-tab="rules" onclick="switchTab('rules')">5 Fast Rules</button>
+        <button class="nav-tab" data-tab="stats" onclick="switchTab('stats')">Match Log</button>
+      </nav>
+
+      <button class="sound-btn" id="soundToggleBtn" onclick="toggleSound()">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Sound ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: PLAY ARENA ==================== -->
+    <section id="tab-arena" class="view-section active">
+
+      <!-- Subview A: Match Setup -->
+      <div id="arena-setup">
+        <div class="hero-banner">
+          <span class="badge-pill">⚡ Zero "Will Tell Later" Allowed</span>
+          <h1 class="hero-title">Train Fast, High-Stakes Decision Making Together</h1>
+          <p class="hero-desc">
+            Every choice has trade-offs, tricky hesitation traps, and a ticking countdown clock. Lock in the smartest call before <strong style="color:var(--cyan-bright)">0.0s</strong> — waiting costs everything.
+          </p>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Left Column: Mode & Players -->
+          <div class="panel">
+            <div class="panel-title">1. Select Training Mode</div>
+            <div class="mode-cards">
+              <button class="mode-card selected" data-mode="duel_same" onclick="selectMode('duel_same')">
+                <div class="mode-radio"></div>
+                <div>
+                  <div class="mode-card-title">
+                    2-Player Blind Duel (Same Dilemma)
+                    <span class="rec-tag">Best for Friends</span>
+                  </div>
+                  <div class="mode-card-desc">
+                    Player 1 locks a secret answer under the timer, then Player 2 faces the exact same dilemma on a fresh clock — followed by a side-by-side reveal!
+                  </div>
+                </div>
+              </button>
+
+              <button class="mode-card" data-mode="duel_alt" onclick="selectMode('duel_alt')">
+                <div class="mode-radio"></div>
+                <div>
+                  <div class="mode-card-title">2-Player Alternating Rapid-Fire</div>
+                  <div class="mode-card-desc">
+                    Pass-and-play alternating scenarios. Fast sudden-death pace where each player tackles fresh crises on the spot.
+                  </div>
+                </div>
+              </button>
+
+              <button class="mode-card" data-mode="solo" onclick="selectMode('solo')">
+                <div class="mode-radio"></div>
+                <div>
+                  <div class="mode-card-title">1-Player Solo Tactical Blitz</div>
+                  <div class="mode-card-desc">
+                    Sharpen your own instinct speed, diagnose hidden overthinking habits, and push your reaction score.
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="panel-title">2. Player Callsigns</div>
+            <div class="players-row" id="playerInputsRow">
+              <div class="field-group">
+                <label for="p1NameInput">Player 1 Name</label>
+                <input id="p1NameInput" class="text-input" type="text" maxlength="18" value="You" placeholder="Player 1" />
+              </div>
+              <div class="field-group" id="p2InputGroup">
+                <label for="p2NameInput">Player 2 Name (Friend)</label>
+                <input id="p2NameInput" class="text-input" type="text" maxlength="18" value="Friend" placeholder="Friend" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clock, Pack & Length -->
+          <div class="panel">
+            <div class="panel-title">3. Countdown Pressure</div>
+            <div class="chip-row">
+              <button class="chip-btn" data-time="7" onclick="selectTime(7)">
+                <span class="chip-main">7s</span>
+                <span class="chip-sub">Extreme (1.4x)</span>
+              </button>
+              <button class="chip-btn selected" data-time="12" onclick="selectTime(12)">
+                <span class="chip-main">12s</span>
+                <span class="chip-sub">High Pressure (1.2x)</span>
+              </button>
+              <button class="chip-btn" data-time="20" onclick="selectTime(20)">
+                <span class="chip-main">20s</span>
+                <span class="chip-sub">Warm-Up (1.0x)</span>
+              </button>
+            </div>
+
+            <div class="panel-title">4. Scenario Pack (30 Scenarios)</div>
+            <div class="cat-grid">
+              <button class="cat-btn selected" data-cat="all" onclick="selectCategory('all')">
+                <span>🔥 All High-Pressure Mix</span>
+                <span class="cat-count">30</span>
+              </button>
+              <button class="cat-btn" data-cat="crisis" onclick="selectCategory('crisis')">
+                <span>🚨 Crisis &amp; Triage</span>
+                <span class="cat-count">6</span>
+              </button>
+              <button class="cat-btn" data-cat="strategy" onclick="selectCategory('strategy')">
+                <span>🧠 Strategic &amp; Logic</span>
+                <span class="cat-count">6</span>
+              </button>
+              <button class="cat-btn" data-cat="leadership" onclick="selectCategory('leadership')">
+                <span>⚡ Leadership Calls</span>
+                <span class="cat-count">6</span>
+              </button>
+              <button class="cat-btn" data-cat="survival" onclick="selectCategory('survival')">
+                <span>🧭 Survival &amp; Escape</span>
+                <span class="cat-count">6</span>
+              </button>
+              <button class="cat-btn" data-cat="priorities" onclick="selectCategory('priorities')">
+                <span>🎯 School/Tuition Clashes</span>
+                <span class="cat-count">6</span>
+              </button>
+            </div>
+
+            <div class="panel-title">5. Match Length</div>
+            <div class="chip-row" style="margin-bottom: 12px;">
+              <button class="chip-btn selected" data-rounds="5" onclick="selectRounds(5)">
+                <span class="chip-main">5</span>
+                <span class="chip-sub">Quick Duel</span>
+              </button>
+              <button class="chip-btn" data-rounds="8" onclick="selectRounds(8)">
+                <span class="chip-main">8</span>
+                <span class="chip-sub">Standard</span>
+              </button>
+              <button class="chip-btn" data-rounds="10" onclick="selectRounds(10)">
+                <span class="chip-main">10</span>
+                <span class="chip-sub">Full Gauntlet</span>
+              </button>
+            </div>
+
+            <div class="toggle-row">
+              <span><strong>4.5s Situation Read Window</strong> before choices &amp; clock unlock</span>
+              <button class="switch-btn" id="briefingToggleBtn" onclick="toggleBriefingMode()">ON (Fair Read)</button>
+            </div>
+
+            <button class="primary-cta" onclick="startMatch()">
+              <span>LAUNCH HIGH-PRESSURE ARENA</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subview B: Active Gameplay -->
+      <div id="arena-play" style="display:none;">
+        <div class="hud-bar">
+          <div class="hud-round">
+            <span class="round-pill" id="hudRoundText">ROUND 1 / 5</span>
+            <span class="cat-tag" id="hudCatText">Crisis &amp; Triage</span>
+          </div>
+          <div class="scoreboard-mini" id="hudScores"></div>
+          <button class="quit-btn" onclick="abortMatch()">Exit Match</button>
+        </div>
+
+        <div class="stage-card" id="stageCard">
+          <div class="timer-header">
+            <div class="turn-banner" id="turnBanner">PLAYER 1'S CALL</div>
+            <div class="clock-readout" id="clockReadout">12.0s</div>
+          </div>
+
+          <div class="timer-track">
+            <div class="timer-fill" id="timerFill"></div>
+          </div>
+
+          <h2 class="scenario-title" id="scenarioTitle">Scenario Title</h2>
+          <div class="scenario-context" id="scenarioContext">Scenario description goes here...</div>
+
+          <!-- Dynamic Area: Briefing / Options / Handoff / Debrief -->
+          <div id="stageDynamicArea"></div>
+        </div>
+
+        <div class="kbd-hint" id="kbdHint">
+          Pro tip: Tap an option or press keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> to lock in fast · <kbd>Space</kbd> to continue
+        </div>
+      </div>
+
+      <!-- Subview C: Match Summary & Diagnostics -->
+      <div id="arena-summary" style="display:none;"></div>
+
+    </section>
+
+    <!-- ==================== TAB 2: LIVE SPOT-CHECK DILEMMA RESOLVER ==================== -->
+    <section id="tab-spotcheck" class="view-section">
+      <div class="hero-banner">
+        <span class="badge-pill">⏱️ Real-Life Anti-Paralysis Tool</span>
+        <h2 class="hero-title">Put Your Friend on a 10-Second Real-Life Clock!</h2>
+        <p class="hero-desc">
+          Whenever your friend says <em>"let's think, will tell you later"</em> (like Tuition vs. School or Exam prep), enter the real choices below, set the 3 quick priority facts, and hand him the screen for a <strong>10-second forced decision</strong>.
+        </p>
+      </div>
+
+      <div id="spotSetupPanel" class="panel">
+        <div class="panel-title">Quick Load a Relatable Student / Daily Clash (or Type Your Own)</div>
+        <div class="preset-chips">
+          <button class="preset-chip" onclick="loadSpotPreset(0)">📚 School Practical vs Tuition Test</button>
+          <button class="preset-chip" onclick="loadSpotPreset(1)">📝 Give School Exam vs Skip to Study</button>
+          <button class="preset-chip" onclick="loadSpotPreset(2)">⚡ Revise Strong Topics vs New Hard Chapter</button>
+          <button class="preset-chip" onclick="loadSpotPreset(3)">🛵 Hang Out for 1 Hr vs Finish Assignment</button>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 12px;">
+          <label for="spotQuestion">The Situation / Question</label>
+          <input id="spotQuestion" class="text-input" type="text" value="Tomorrow morning clash: Attend School Practical/Exam OR go to Morning Tuition?" />
+        </div>
+
+        <div class="players-row" style="margin-bottom: 18px;">
+          <div class="field-group">
+            <label for="spotOptA">Option A</label>
+            <input id="spotOptA" class="text-input" type="text" value="Attend School & get Tuition notes at 5 PM" />
+          </div>
+          <div class="field-group">
+            <label for="spotOptB">Option B</label>
+            <input id="spotOptB" class="text-input" type="text" value="Go to Tuition & skip School tomorrow" />
+          </div>
+        </div>
+
+        <div class="panel-title">3-Second Priority Reality Check (Used to Score the Best Choice)</div>
+
+        <div class="factor-row">
+          <span class="factor-q">1. Which option causes permanent / harder-to-fix loss if skipped?</span>
+          <div class="factor-btns" data-factor="f1">
+            <button class="factor-btn active" onclick="setSpotFactor('f1', 'A', this)">Option A</button>
+            <button class="factor-btn" onclick="setSpotFactor('f1', 'equal', this)">Equal</button>
+            <button class="factor-btn" onclick="setSpotFactor('f1', 'B', this)">Option B</button>
+          </div>
+        </div>
+
+        <div class="factor-row">
+          <span class="factor-q">2. If you pick ONE, can the other option be recovered later (notes/recording)?</span>
+          <div class="factor-btns" data-factor="f2">
+            <button class="factor-btn active" onclick="setSpotFactor('f2', 'A', this)">Picking A lets you recover B</button>
+            <button class="factor-btn" onclick="setSpotFactor('f2', 'equal', this)">Neither</button>
+            <button class="factor-btn" onclick="setSpotFactor('f2', 'B', this)">Picking B lets you recover A</button>
+          </div>
+        </div>
+
+        <div class="factor-row" style="margin-bottom: 18px;">
+          <span class="factor-q">3. Which has the stricter official deadline / attendance rule right now?</span>
+          <div class="factor-btns" data-factor="f3">
+            <button class="factor-btn active" onclick="setSpotFactor('f3', 'A', this)">Option A</button>
+            <button class="factor-btn" onclick="setSpotFactor('f3', 'equal', this)">Same</button>
+            <button class="factor-btn" onclick="setSpotFactor('f3', 'B', this)">Option B</button>
+          </div>
+        </div>
+
+        <button class="primary-cta" onclick="launchSpotClock()">
+          <span>HAND TO FRIEND — START 10.0s FORCED DECISION!</span>
+          <span>⏱️</span>
+        </button>
+      </div>
+
+      <div id="spotLivePanel" class="stage-card" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 5 FAST DECISION RULES ==================== -->
+    <section id="tab-rules" class="view-section">
+      <div class="hero-banner">
+        <span class="badge-pill">🧠 Elite Mental Models</span>
+        <h2 class="hero-title">5 Rules to Decide in 5 Seconds (Without Regret)</h2>
+        <p class="hero-desc">
+          Slow decision-makers try to weigh 20 blurry emotions at once. Fast decision-makers run ONE sharp filter first. Teach your friend these 5 rules and watch hesitation vanish.
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <span class="rule-num">Rule 01 · Reversibility Filter</span>
+          <h3 class="rule-name">One-Way vs. Two-Way Doors</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);">
+            Ask in 2 seconds: <strong>"Can I undo or recover from this tomorrow?"</strong> If an option can be caught up via notes/rescheduling (Two-Way Door) while the other is permanent on your record (One-Way Door), protect the One-Way Door immediately!
+          </p>
+          <div class="rule-example">
+            <strong>School vs. Tuition:</strong> Official school exam/practical = One-Way Door. Regular tuition class = Two-Way Door (borrow notes + ask doubts next day). Decision takes 3 seconds!
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <span class="rule-num">Rule 02 · ER Triage</span>
+          <h3 class="rule-name">Stop the Bleeding First</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);">
+            Under pressure, don't ask "what's ideal?" Ask: <strong>"What fails catastrophically in the next 60 seconds if ignored?"</strong> Cut live power before hunting keys; treat silent airway failure before loud ankle sprains.
+          </p>
+          <div class="rule-example">
+            <strong>Mental Shortcut:</strong> Eliminate lethal/irreversible downside first, optimize comfort second.
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <span class="rule-num">Rule 03 · Anti-Compromise</span>
+          <h3 class="rule-name">Never Fall for the "Half-Both" Trap</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);">
+            Indecisive people love saying <em>"I'll attend 30 mins of tuition AND rush late to school."</em> Under tight constraints, doing 50% of two clashing options causes 100% failure in both.
+          </p>
+          <div class="rule-example">
+            <strong>Mental Shortcut:</strong> Commit 100% to the higher-value option and proactively inform the other side early.
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <span class="rule-num">Rule 04 · Hidden Clock Cost</span>
+          <h3 class="rule-name">"Tell You Later" IS a Decision</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);">
+            Saying <em>"I'll decide tomorrow morning"</em> feels safe, but waiting kills preparation time, burns buffers, and locks out polite rescheduling options. Always compare Option A vs Option B vs <strong>Cost of Waiting</strong>.
+          </p>
+          <div class="rule-example">
+            <strong>Mental Shortcut:</strong> Deciding tonight gives you 12 hours to adapt; deciding at 7:45 AM gives you panic.
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <span class="rule-num">Rule 05 · US Marines Principle</span>
+          <h3 class="rule-name">The 70% Certainty Trigger</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);">
+            Waiting for 100% certainty means deciding after the opportunity has passed. As soon as you have ~70% of the key facts, lock in your call and spend your energy executing it well.
+          </p>
+          <div class="rule-example">
+            <strong>Mental Shortcut:</strong> A good decision executed right now beats a "perfect" decision made 10 minutes too late.
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <span class="rule-num">Rule 06 · Sunk Cost Immunity</span>
+          <h3 class="rule-name">Ignore Past Effort, Count Future ROI</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);">
+            Whether you spent 8 minutes stuck on an exam question or 6 hours on buggy code, those minutes are gone forever. Only ask: <strong>"What gives the highest points per minute from RIGHT NOW?"</strong>
+          </p>
+          <div class="rule-example">
+            <strong>Mental Shortcut:</strong> Circle the stuck 5-mark problem and go collect 25 easy marks waiting ahead.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MATCH LOG & STATS ==================== -->
+    <section id="tab-stats" class="view-section">
+      <div class="hero-banner">
+        <span class="badge-pill">📊 Session Progress</span>
+        <h2 class="hero-title">Decision Speed &amp; Accuracy History</h2>
+        <p class="hero-desc">
+          Track how fast your reaction times drop and your optimal decision accuracy climbs across matches.
+        </p>
+      </div>
+      <div class="panel" id="statsPanelContent"></div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       SAFE STORAGE & WEB AUDIO SYNTH ENGINE (Zero External Dependencies)
+       ========================================================================= */
+    const memoryStore = {};
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return key in memoryStore ? memoryStore[key] : fallback;
+        }
+      },
+      set(key, val) {
+        memoryStore[key] = val;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) { /* sandboxed iframe fallback */ }
+      }
+    };
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.08, slideTo = null) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+        }
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function sfxTick(urgent = false) {
+      playTone(urgent ? 880 : 560, 0.045, urgent ? 'triangle' : 'sine', urgent ? 0.09 : 0.045);
+    }
+
+    function sfxLockIn() {
+      playTone(520, 0.07, 'triangle', 0.09, 780);
+    }
+
+    function sfxOptimal() {
+      playTone(523.25, 0.1, 'triangle', 0.09);
+      setTimeout(() => playTone(659.25, 0.1, 'triangle', 0.09), 80);
+      setTimeout(() => playTone(783.99, 0.18, 'triangle', 0.1), 160);
+    }
+
+    function sfxTimeout() {
+      playTone(240, 0.28, 'sawtooth', 0.1, 120);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound ON' : 'Muted';
+      if (soundEnabled) sfxLockIn();
+    }
+
+    /* =========================================================================
+       30 HANDCRAFTED HIGH-PRESSURE & STRATEGIC SCENARIOS
+       Tiers: 'optimal' (100), 'good' (65), 'trap' (30 - Overthink/Delay/Half-Both), 'blunder' (10)
+       ========================================================================= */
+    const SCENARIOS = [
+      // --- CRISIS & TRIAGE (6) ---
+      {
+        id: 'c1',
+        cat: 'crisis',
+        catLabel: 'Crisis & Triage',
+        title: 'Server Rack Smoke 5 Mins Before Finals',
+        context: 'You are running a live college tech finals. Thick sparks and smoke shoot from a power strip feeding the main server rack! You hold a water bottle; the wall main breaker is 15m away; a CO2 fire extinguisher is locked at the guard desk 40m away.',
+        rule: 'Rule 02 · Stop the Bleeding First — Cut live electrical energy immediately before flames spread; never mix water with live current or wait for permission.',
+        timeoutMsg: 'While you froze deciding who to call, the short circuit ignited the server rack cables and forced a full building evacuation!',
+        options: [
+          { text: 'Sprint 15m and flip the main wall breaker OFF immediately, then clear everyone back.', pts: 100, tier: 'optimal', why: 'Cuts the electrical heat source in 4 seconds with zero electrocution risk.' },
+          { text: 'Run 40m to get the guard key for the CO2 extinguisher while leaving power on.', pts: 65, tier: 'good', why: 'Right extinguisher type, but leaving live current feeding the short for 45+ seconds lets flames grow.' },
+          { text: 'Call the faculty coordinator first to ask permission before shutting down the server.', pts: 25, tier: 'trap', why: 'Classic Hesitation Trap: seeking permission during an active electrical fire turns a spark into a blaze.' },
+          { text: 'Pour your water bottle onto the sparking power strip right now.', pts: 0, tier: 'blunder', why: 'Lethal hazard: water conducts live AC current straight back to you.' }
+        ]
+      },
+      {
+        id: 'c2',
+        cat: 'crisis',
+        catLabel: 'Crisis & Triage',
+        title: 'Downhill Ghat Bus Brake Drop',
+        context: 'Night trip down a mountain ghat road at 45 km/h. Driver shouts brake pressure just failed! A steep cliff hairpin is 600m ahead, and an uphill gravel runaway ramp is right on the left in 4 seconds.',
+        rule: 'Rule 01 · One-Way Door — Passing the only gravel arrestor ramp on a downhill slope is an irreversible gamble.',
+        timeoutMsg: 'Four seconds passed! The bus flew past the gravel ramp and accelerated past 80 km/h toward the hairpin cliff!',
+        options: [
+          { text: 'Shout "Take the gravel ramp NOW!" and brace passengers immediately.', pts: 100, tier: 'optimal', why: 'At 45 km/h gravel stops the bus safely; waiting 10 seconds doubles kinetic energy.' },
+          { text: 'Downshift to 1st gear and gently scrape the inner mountainside rock wall.', pts: 65, tier: 'good', why: 'Valid backup friction technique, but far riskier than taking the purpose-built ramp right beside you.' },
+          { text: 'Pump the brake pedal for 15 more seconds to see if pressure comes back first.', pts: 25, tier: 'trap', why: 'Delay Trap: "waiting to see" carries you past the runaway ramp into uncontrolled downhill speed.' },
+          { text: 'Tell passengers to open the door and jump out onto the road at 45 km/h.', pts: 5, tier: 'blunder', why: 'Jumping onto asphalt at 45 km/h causes severe trauma when a safe arrestor ramp is right there.' }
+        ]
+      },
+      {
+        id: 'c3',
+        cat: 'crisis',
+        catLabel: 'Crisis & Triage',
+        title: 'Acid Splash vs. Final Lab Record',
+        context: 'During chemistry practicals, concentrated acid splashes onto your lab partner\'s forearm AND spills across your only handwritten lab manual due for submission today. Safety water shower is 3 steps left.',
+        rule: 'Rule 02 · Stop the Bleeding First — Human tissue suffers permanent burns in seconds; paper marks can always be explained.',
+        timeoutMsg: 'Every second of freeze deepened a chemical skin burn that immediate water flushing would have neutralized!',
+        options: [
+          { text: 'Pull your partner under the safety water stream immediately for continuous flushing; ignore the book.', pts: 100, tier: 'optimal', why: 'Immediate copious water dilution in the first 5 seconds prevents deep tissue scarring.' },
+          { text: 'Run across the lab hunting for baking soda powder before washing their arm.', pts: 60, tier: 'good', why: 'Well-meant, but hunting chemicals wastes 20 seconds and dry neutralization creates exothermic heat on skin.' },
+          { text: 'Snatch your lab record book out of the puddle first (5s), then wash their arm.', pts: 30, tier: 'trap', why: 'Half-Both Trap: burns your own bare hands on wet acid paper while delaying urgent burn care.' },
+          { text: 'Run out into the hallway to ask the teacher how strong the acid was.', pts: 15, tier: 'blunder', why: 'Acid burns skin regardless of molarity while you spend 45 seconds looking for an adult.' }
+        ]
+      },
+      {
+        id: 'c4',
+        cat: 'crisis',
+        catLabel: 'Crisis & Triage',
+        title: 'Cloudburst Basement Flood',
+        context: 'Sudden cloudburst outside! Muddy water pours down the basement study hall stairs at ankle height and rising fast. Your laptop is charging at the back desk (20s away), and the exit door pushes OUTWARD against incoming water.',
+        rule: 'Rule 04 · Cost of Waiting — Just 40 cm of rising water creates hundreds of kilos of pressure locking outward doors shut.',
+        timeoutMsg: 'While you hesitated, water hit knee-height on the steps and pinned the outward exit door completely shut!',
+        options: [
+          { text: 'Leave the laptop immediately and push out up the stairs NOW while water is ankle-deep.', pts: 100, tier: 'optimal', why: 'Outward-swinging basement doors become physically impossible to push open within 30–45 seconds of flash flooding.' },
+          { text: 'Switch off the wall socket next to you in 2s ONLY if dry, then sprint straight out.', pts: 65, tier: 'good', why: 'Reasonable instinct, though touching electrical switches near rising floor water carries shock risk.' },
+          { text: 'Sprint 20s back to pack your laptop safely, then run for the stairs.', pts: 25, tier: 'trap', why: 'Sunk-value trap: 40s round trip trades your physical exit window for replaceable electronics.' },
+          { text: 'Climb onto a table and check weather radar on your phone to wait out the rain.', pts: 15, tier: 'blunder', why: 'Basements fill to the ceiling rapidly in cloudbursts and lose power/signal.' }
+        ]
+      },
+      {
+        id: 'c5',
+        cat: 'crisis',
+        catLabel: 'Crisis & Triage',
+        title: 'Two Collapsed Marathon Runners',
+        context: 'You are first-aid lead at a 10K run. Two runners collapse at once: Runner A is screaming loudly holding a twisted ankle; Runner B lies completely silent, pale, with barely visible gasping breaths.',
+        rule: 'Rule 02 · ER Triage — Loud screaming proves an open airway and pulse; silent agonal gasping can be fatal in 3 minutes.',
+        timeoutMsg: 'Freezing between two patients wasted critical seconds while silent Runner B needed immediate airway/CPR assessment!',
+        options: [
+          { text: 'Go straight to silent Runner B to check airway/pulse and point at a bystander to call an ambulance.', pts: 100, tier: 'optimal', why: 'Textbook triage + clear delegation: treats life-threatening hypoxia immediately.' },
+          { text: 'Dial the ambulance yourself on speakerphone while walking toward silent Runner B.', pts: 70, tier: 'good', why: 'Correct patient priority, though delegating the call gets hands on the critical patient faster.' },
+          { text: 'Spend 60 seconds asking bystanders what happened to both runners before touching either.', pts: 30, tier: 'trap', why: 'Information-gathering delay trap when a 5-second breathing check tells you everything vital.' },
+          { text: 'Rush to Runner A first because they are screaming in intense pain.', pts: 15, tier: 'blunder', why: 'Noise hijacks untrained attention away from silent cardiac/respiratory arrest.' }
+        ]
+      },
+      {
+        id: 'c6',
+        cat: 'crisis',
+        catLabel: 'Crisis & Triage',
+        title: 'Live Auditorium Mic Dies Mid-Speech',
+        context: 'Hosting an event for 600 people. The chief guest\'s wireless mic cuts out dead mid-sentence. Tech gestures "3 mins to fix receiver"; the wired podium mic 4 steps away works 100%; a spare wireless mic has 1 blinking battery bar.',
+        rule: 'Rule 05 · 70% Trigger / Certainty Now — Switch immediately to the 100% reliable wired fallback instead of awkward waiting.',
+        timeoutMsg: 'You stood frozen on stage while the guest tapped a dead mic in painful silence in front of 600 people!',
+        options: [
+          { text: 'Step in smoothly within 3s, guide the guest 4 steps to the working wired podium mic, let tech fix wireless quietly.', pts: 100, tier: 'optimal', why: 'Zero dead air, 100% reliable wired connection, keeps dignity and momentum intact.' },
+          { text: 'Hand over the 1-bar spare wireless mic so the guest can keep walking around stage.', pts: 60, tier: 'good', why: 'Fast recovery, but high risk of dying again 45 seconds later for double embarrassment.' },
+          { text: 'Tell the 600-person audience "Please wait 3 minutes while our team fixes the audio."', pts: 30, tier: 'trap', why: 'Wait Trap: 3 minutes of dead silence kills the room when a working mic is 4 steps away.' },
+          { text: 'Unscrew the wireless mic battery compartment yourself right on stage.', pts: 15, tier: 'blunder', why: 'Receiver fault won\'t be fixed by batteries, and live tinkering looks chaotic.' }
+        ]
+      },
+
+      // --- STRATEGIC & LOGIC PUZZLES (6) ---
+      {
+        id: 's1',
+        cat: 'strategy',
+        catLabel: 'Strategic & Logic',
+        title: 'The 17-Minute Flood Bridge Constraint',
+        context: 'Four hikers (crossing speeds: 1 min, 2 min, 5 min, 10 min) must cross a dark bridge in 17 minutes MAX before floodwaters hit. Max 2 cross at once sharing 1 torch (someone must carry the torch back). Who crosses FIRST?',
+        rule: 'Bottleneck Pairing — Pair the two slowest (5 & 10) together later, which requires putting TWO fast runners (1 & 2) on the far side first!',
+        timeoutMsg: 'Time lost debating on the bank meant the 17-minute flood window vanished before anyone stepped on the bridge!',
+        options: [
+          { text: 'Send 1-min & 2-min together first (so 1-min returns, then 5 & 10 cross together!).', pts: 100, tier: 'optimal', why: '2 + 1 + 10 + 2 + 2 = 17.0 mins! Hides the 5-min penalty inside the 10-min crossing.' },
+          { text: 'Use 1-min as champion escort to carry the torch with 10-min, 5-min, and 2-min one by one.', pts: 55, tier: 'good', why: 'Smart intuition, but totals 10 + 1 + 5 + 1 + 2 = 19 mins — 2 minutes too slow!' },
+          { text: 'Split up for 4 minutes searching the bushes to build a second makeshift torch.', pts: 30, tier: 'trap', why: 'Delay gamble: wastes 4 guaranteed minutes when exact math already clears 17 mins.' },
+          { text: 'Send 5-min & 10-min across first to get the slowest hikers done immediately.', pts: 15, tier: 'blunder', why: 'Forces either 5-min or 10-min to walk the torch BACK, blowing total time past 22 mins.' }
+        ]
+      },
+      {
+        id: 's2',
+        cat: 'strategy',
+        catLabel: 'Strategic & Logic',
+        title: 'Hackathon Demo Crash — 20 Mins Left',
+        context: 'Judges arrive in 20 minutes. You spent 6 hours coding an AI voice mode that crashes 50% of the time. Reverting to clean text-mode takes 5 minutes and works 100%; debugging voice takes 15–30 minutes.',
+        rule: 'Rule 06 · Ignore Sunk Cost — Those 6 hours are gone either way; never gamble a live crash for past effort.',
+        timeoutMsg: 'You debated until 8 minutes remained — too late to debug AND too rushed to revert cleanly!',
+        options: [
+          { text: 'Revert to 100%-reliable text mode NOW (5 mins) and spend 15 mins rehearsing a sharp pitch.', pts: 100, tier: 'optimal', why: 'Locks in a working product + polished delivery; live crashes destroy judge scores.' },
+          { text: 'Split the 2-person team: one keeps debugging voice while one prepares backup slides.', pts: 60, tier: 'good', why: 'Hedges risk, but last-minute switching without full testing causes sloppy integration.' },
+          { text: 'Spend 15 more minutes debugging voice because you invested 6 hours building it.', pts: 25, tier: 'trap', why: 'Classic Sunk-Cost Trap: leaves near-zero safe rollback margin if the bug persists at minute 15.' },
+          { text: 'Keep the 50%-buggy voice live and hope luck holds on stage.', pts: 15, tier: 'blunder', why: 'Three live demo commands at 50% failure = 87.5% probability of crashing in front of judges.' }
+        ]
+      },
+      {
+        id: 's3',
+        cat: 'strategy',
+        catLabel: 'Strategic & Logic',
+        title: 'Quiz Final Question — Trailing 90 to 100',
+        context: 'FINAL buzzer question of the championship! Score: You 90, Rival 100. Rules: +20 right, -10 wrong, 0 pass. Rival stays quiet. You narrowed 4 choices down to 2 (50% sure) and 3 seconds remain!',
+        rule: 'Asymmetric Payoff — When trailing on the final play, protecting 2nd-place points guarantees defeat; 50% win > 0% win.',
+        timeoutMsg: 'Buzzer expired! Final score 90–100: hesitation turned a 50% championship shot into a 100% loss!',
+        options: [
+          { text: 'Hit the buzzer NOW and commit to your stronger lean of the two choices!', pts: 100, tier: 'optimal', why: 'Passing = 0% chance to win. Buzzing = 50% chance to win 110–100, and 80 vs 90 is still 2nd place!' },
+          { text: 'Buzz immediately and pick whichever of the two comes out of your mouth first.', pts: 70, tier: 'good', why: 'Right game-theory aggression, though locking your mental lean 0.5s before buzzing prevents stumbles.' },
+          { text: 'Hold off buzzing because -10 penalty feels risky when you are only 50% sure.', pts: 20, tier: 'trap', why: 'Loss-Aversion Trap: treating final-question points like mid-game points guarantees losing.' },
+          { text: 'Keep re-reading both options hoping 100% memory clicks before 0.0s.', pts: 15, tier: 'blunder', why: 'Runs out the clock for the exact same guaranteed loss as passing.' }
+        ]
+      },
+      {
+        id: 's4',
+        cat: 'strategy',
+        catLabel: 'Strategic & Logic',
+        title: 'The 3 Mislabeled Relief Crates',
+        context: 'Three sealed water crates are labeled "PURE", "CONTAMINATED", and "MIXED". HQ confirms EVERY SINGLE LABEL IS WRONG! Trucks depart in 60 seconds — you can test 1 bottle from ONLY 1 crate to deduce all three. Which crate?',
+        rule: 'Maximum Information Gain — Always test the constrained case ("MIXED" cannot be mixed, so 1 sample proves 100% of that crate!).',
+        timeoutMsg: 'Trucks had to depart without water while you stared at the three labels!',
+        options: [
+          { text: 'Test 1 bottle from the crate labeled "MIXED".', pts: 100, tier: 'optimal', why: 'Since "MIXED" is wrong, it must be 100% Pure or 100% Contaminated — 1 bottle unlocks all 3 crates instantly!' },
+          { text: 'Test 1 bottle from the crate labeled "PURE".', pts: 45, tier: 'good', why: 'Only works if you pull a dirty bottle; if it tests clean, the crate could actually be MIXED!' },
+          { text: 'Radio HQ back and wait on hold to ask who labeled the crates.', pts: 25, tier: 'trap', why: 'Delay Trap: outsourcing to slow communication when pure logic solves it in 5 seconds.' },
+          { text: 'Guess that "CONTAMINATED" must be Pure without testing.', pts: 10, tier: 'blunder', why: '"CONTAMINATED" could be MIXED, sending contaminated bottles out as drinking water.' }
+        ]
+      },
+      {
+        id: 's5',
+        cat: 'strategy',
+        catLabel: 'Strategic & Logic',
+        title: '30-Minute Generator Bottleneck',
+        context: 'Food stall power cut: 30 mins of backup oven power left (1 tray at a time), unlimited customer queue. Pastry X earns ₹200 profit and bakes in 15 mins. Pastry Y earns ₹120 profit and bakes in 6 mins. What do you bake?',
+        rule: 'Optimize the Scarce Bottleneck — Measure profit per oven-minute (₹20/min vs ₹13.3/min), never headline profit per item.',
+        timeoutMsg: 'Generator fuel burned away idle while you stood calculating menu combinations!',
+        options: [
+          { text: 'Bake 5 straight batches of Pastry Y (5 × 6m = 30m → ₹600 profit).', pts: 100, tier: 'optimal', why: '₹20 profit per bottleneck minute maximizes total return at ₹600.' },
+          { text: 'Bake 1 Pastry X (15m) + 2 Pastry Y (12m) = ₹440 profit to offer variety.', pts: 55, tier: 'trap', why: 'Half-Both Trap: unnecessary variety wastes 3 oven minutes and loses ₹160 profit.' },
+          { text: 'Bake 2 batches of Pastry X (2 × 15m = 30m → ₹400 profit) for bigger ₹200 margins.', pts: 45, tier: 'good', why: 'Clean execution, but fooled by per-batch margin instead of time throughput.' },
+          { text: 'Spend 10 minutes calling nearby stalls to borrow an extension cord.', pts: 15, tier: 'blunder', why: 'Burns one-third of guaranteed generator runtime on a low-odds search.' }
+        ]
+      },
+      {
+        id: 's6',
+        cat: 'strategy',
+        catLabel: 'Strategic & Logic',
+        title: '9:15 AM Platform Bottle Drop',
+        context: 'Crucial interview at 10:00 AM (10-min walk from destination station). At 9:15 AM, Express Train A on Platform 1 arrives 9:45 AM (doors close in 25s!). Local Train B arrives 9:58 AM. Your ₹100 water bottle rolls back down the stairs!',
+        rule: 'Protect Critical Buffer — Never trade a 15-minute arrival buffer on a high-stakes event for a ₹100 replaceable item.',
+        timeoutMsg: 'You froze on the stairs — Express A pulled out AND you still had to scramble!',
+        options: [
+          { text: 'Leave the ₹100 bottle immediately and board Express Train A before doors close!', pts: 100, tier: 'optimal', why: '9:45 AM arrival + 10m walk = 9:55 AM calm entry. 9:58 AM train guarantees arriving late at 10:08 AM!' },
+          { text: 'Let Express A go, pick up the bottle, and sprint outside to book an express cab.', pts: 55, tier: 'good', why: 'Recognizes Train B is too late, but peak morning road traffic is riskier and costlier than Express rail.' },
+          { text: 'Pick up the bottle calmly and take Local Train B since 9:58 AM is "before 10:00 AM".', pts: 25, tier: 'trap', why: 'Planning Fallacy Trap: ignores the 10-minute walk from platform to interview desk.' },
+          { text: 'Wedge your backpack in Express A\'s closing doors while running back down for the bottle.', pts: 10, tier: 'blunder', why: 'High chance the train departs with your documents inside while you\'re on the stairs!' }
+        ]
+      },
+
+      // --- LEADERSHIP UNDER FIRE (6) ---
+      {
+        id: 'l1',
+        cat: 'leadership',
+        catLabel: 'Leadership Calls',
+        title: 'Star Striker Hamstring 2 Mins Before Kickoff',
+        context: 'Tournament final kicks off in 2 minutes. Your star striker admits his hamstring feels "70% okay — might hold, might tear in 5 mins." Rules allow ONLY 1 substitution all match. Your bench forward is 100% fit and solid.',
+        rule: 'Preserve Optionality — Changing the starting XI before kickoff costs 0 substitutions; an early injury burns your only sub!',
+        timeoutMsg: 'Referee blew the whistle before you submitted a lineup change — locking you into maximum injury risk!',
+        options: [
+          { text: 'Start the healthy bench forward NOW; save your 1 sub to bring the star on for the final 15 mins if needed.', pts: 100, tier: 'optimal', why: 'Zero sub wasted, protects 75 minutes of game control, and preserves late-game impact.' },
+          { text: 'Keep the star on the bench all match and tell him to coach from the touchline.', pts: 70, tier: 'good', why: 'Safe call that protects your 1 sub, though keeping him warm as a late 10-min option adds upside.' },
+          { text: 'Tell the striker "You decide — tell me if it will hold or not."', pts: 30, tier: 'trap', why: 'Leadership Abdication Trap: adrenaline-fueled players always say "play me" even when about to tear.' },
+          { text: 'Start the injured striker and "see how the first 10 minutes go."', pts: 20, tier: 'blunder', why: 'If he pulls up at minute 4, you lose all tactical substitutions for the remaining 86 minutes.' }
+        ]
+      },
+      {
+        id: 'l2',
+        cat: 'leadership',
+        catLabel: 'Leadership Calls',
+        title: 'Live ₹50 Typo on ₹5,000 Jacket',
+        context: 'Your online store flash sale just launched: a ₹5,000 jacket went live at ₹50! Orders are flooding in at 20 per minute (30 sold already). Fixing the database live takes 8 mins; toggling "Maintenance Pause" takes 10 seconds.',
+        rule: 'Rule 02 · Stop the Bleeding First — Halt ₹1,00,000/minute loss in 10 seconds before debugging or investigating.',
+        timeoutMsg: 'Another minute of hesitation just added 20 more ₹50 orders and ₹99,000 in customer cancellation disputes!',
+        options: [
+          { text: 'Hit the 10-second Maintenance Pause immediately, fix the price cleanly, then reopen.', pts: 100, tier: 'optimal', why: 'Caps exposure at 30 orders instead of 190+, protecting both cashflow and brand trust.' },
+          { text: 'Set jacket stock quantity to 0 temporarily while leaving the rest of the site live.', pts: 80, tier: 'good', why: 'Smart containment if single-item stock control is right in front of you, provided no other typos exist.' },
+          { text: 'Call an emergency team huddle first to find out who typed ₹50.', pts: 20, tier: 'trap', why: 'Blame-Before-Action Trap: every minute of finger-pointing burns another ₹1 lakh.' },
+          { text: 'Keep the store live for 8 minutes while editing so visitors don\'t see a pause screen.', pts: 15, tier: 'blunder', why: '160 angry cancelled orders damage reputation 10x worse than a 5-minute pause banner.' }
+        ]
+      },
+      {
+        id: 'l3',
+        cat: 'leadership',
+        catLabel: 'Leadership Calls',
+        title: 'Missing USB Slides — Judges Waiting Now',
+        context: 'Your team is called up to pitch RIGHT NOW. The teammate carrying the slide USB is stuck in traffic 15 mins away. Judges say: "Pitch now without slides, OR take the final slot with a mandatory -20% score penalty." Whiteboard is behind you.',
+        rule: 'Rule 05 · Commit & Adapt — Never accept a guaranteed -20% defeat penalty when you know your own work.',
+        timeoutMsg: 'Awkward silence at the podium made the judges deduct time AND confidence marks before you said a word!',
+        options: [
+          { text: 'Step up NOW, draw 3 bold diagrams on the whiteboard, and deliver an energetic live pitch!', pts: 100, tier: 'optimal', why: 'Zero penalty + authentic command of the subject often outscores slide readers!' },
+          { text: 'Start pitching verbally now while a teammate quietly checks if cloud backup loads on a phone.', pts: 70, tier: 'good', why: 'Good forward momentum, as long as the teammate doesn\'t distract judges mid-pitch.' },
+          { text: 'Accept the -20% late penalty so you can present with full slides later.', pts: 30, tier: 'trap', why: 'False-Safety Crutch: -20% mathematically eliminates you from winning top spots.' },
+          { text: 'Spend your first 4 minutes on stage apologizing and explaining traffic delays.', pts: 10, tier: 'blunder', why: 'Wastes half your pitch clock and frames your team as unprepared.' }
+        ]
+      },
+      {
+        id: 'l4',
+        cat: 'leadership',
+        catLabel: 'Leadership Calls',
+        title: 'Phishing Password Entered 30s Ago',
+        context: 'A junior teammate runs to your desk: "I just clicked a fake invoice link and typed my workspace password 30 seconds ago!" You have the Admin Security console open right on your screen.',
+        rule: 'Speed Beats Investigation — Automated credential bots strike within 60 seconds; kill active sessions first, inspect later.',
+        timeoutMsg: 'During your pause, an automated script logged in from overseas and began exporting shared folders!',
+        options: [
+          { text: 'Kill all active sessions & force-lock/reset their account in Admin Console NOW (15s), then check logs.', pts: 100, tier: 'optimal', why: 'Immediately revokes stolen session tokens and blocks attacker access within seconds.' },
+          { text: 'Tell the teammate to go change their own password on their laptop while you watch.', pts: 65, tier: 'good', why: 'Helps, but changing a password without force-revoking active tokens can leave existing sessions open.' },
+          { text: 'Ask them to forward you the email screenshot first so you can inspect the link carefully.', pts: 25, tier: 'trap', why: 'Analysis Trap: reading URLs for 3 minutes gives automated bots full reign inside your workspace.' },
+          { text: 'Lecture the teammate on phishing red flags so they understand what went wrong.', pts: 10, tier: 'blunder', why: 'Zero containment + punishes fast honest reporting.' }
+        ]
+      },
+      {
+        id: 'l5',
+        cat: 'leadership',
+        catLabel: 'Leadership Calls',
+        title: 'Team Deadlock Over UI Colors (2 Hrs Left)',
+        context: '2 hours left before project submission! Teammates A and B have argued for 12 minutes over Dark Blue vs. Teal buttons — meanwhile, the main Submit button isn\'t even connected to the backend yet! You are team lead.',
+        rule: 'Rule 01 · Two-Way Door — When two cosmetic options differ by <5%, pick ONE in 5 seconds and redirect manpower to the critical path.',
+        timeoutMsg: 'Another 10 minutes evaporated in debate while the core Submit button stayed completely broken!',
+        options: [
+          { text: 'Pick Dark Blue in 5 seconds flat, lock the decision, and put both on wiring & testing Submit NOW.', pts: 100, tier: 'optimal', why: 'Breaks trivial paralysis instantly and puts 100% of energy onto functionality that actually gets graded.' },
+          { text: 'Flip a coin in 3 seconds for the color and move everyone to backend testing.', pts: 85, tier: 'good', why: 'Great anti-paralysis move for symmetric choices!' },
+          { text: 'Give them 15 more minutes to poll friends on WhatsApp and vote fairly.', pts: 25, tier: 'trap', why: 'Consensus Delay Trap: spends 25% of remaining build time on paint while the engine is disconnected.' },
+          { text: 'Let A color half the screens Blue and B color half Teal so both feel heard.', pts: 20, tier: 'blunder', why: 'Half-Both Trap: creates an inconsistent UI AND keeps both distracted from the broken backend.' }
+        ]
+      },
+      {
+        id: 'l6',
+        cat: 'leadership',
+        catLabel: 'Leadership Calls',
+        title: 'False "Exam Cancelled" Rumor Panic',
+        context: 'Principal confirms to you (student prefect) that exam papers are delayed 15 mins by a printer jam. Outside the hall, 80 students hear a false rumor that "today\'s exam is cancelled" and 10 are packing bags walking toward the exit gate!',
+        rule: 'Rule 01 · Stop Irreversible Exits First — Speak loudly in 3 seconds before students leave campus; fetch paperwork second.',
+        timeoutMsg: 'While you waited, 15 students took rickshaws home and missed a mandatory exam!',
+        options: [
+          { text: 'Step up and announce loudly NOW: "Exam IS ON in 15 mins — printer jam in office, nobody leave!" then call a teacher out.', pts: 100, tier: 'optimal', why: 'Halts irreversible gate exits in 5 seconds and backs it up immediately with staff confirmation.' },
+          { text: 'Stand at the exit gate physically stopping the 10 leaving students first, then announce to the hall.', pts: 80, tier: 'good', why: 'Smart focus on the irreversible boundary!' },
+          { text: 'Walk back to the principal\'s office first to ask for a stamped written notice.', pts: 25, tier: 'trap', why: 'Authority-Wait Trap: by the time a notice is typed in 8 minutes, 25 students are halfway home.' },
+          { text: 'Try to investigate the crowd to find out who started the false rumor.', pts: 15, tier: 'blunder', why: 'Useless detective work while classmates walk out the gate.' }
+        ]
+      },
+
+      // --- SURVIVAL & ESCAPE CALLS (6) ---
+      {
+        id: 'v1',
+        cat: 'survival',
+        catLabel: 'Survival & Escape',
+        title: '43°C Highway Steaming Radiator',
+        context: 'Isolated highway at 2:00 PM in 43°C heat, 8 km from town, flickering 1-bar signal. Thick steam erupts from your car hood and engine temp hits MAX RED. You have two 1L drinking water bottles.',
+        rule: 'Worst-Case Elimination — Never open a boiling pressurized cap or destroy hydration in extreme desert heat.',
+        timeoutMsg: 'Engine kept running at redline and seized completely while losing your last bar of signal!',
+        options: [
+          { text: 'Pull over in shade NOW, switch engine OFF (leave radiator cap untouched!), send a 1-line GPS text on 1 bar, keep water for drinking.', pts: 100, tier: 'optimal', why: 'Prevents scalding burns, saves the engine block, locks rescue coordinates, and protects hydration.' },
+          { text: 'Pull over, turn heater to MAX briefly while idling 20s to pull heat off block, then shut off and wait 45m.', pts: 70, tier: 'good', why: 'Valid mechanical trick, though shutting off immediately + sending GPS pin while 1 bar holds comes first.' },
+          { text: 'Floor the accelerator to finish the 8 km fast before the engine dies.', pts: 20, tier: 'trap', why: 'Wishful Push Trap: warps the cylinder head within 2 km and strands you even further from shade.' },
+          { text: 'Pop the hood and twist open the radiator cap immediately to pour water in.', pts: 0, tier: 'blunder', why: 'Boiling pressurized coolant explodes upward causing severe face and hand burns.' }
+        ]
+      },
+      {
+        id: 'v2',
+        cat: 'survival',
+        catLabel: 'Survival & Escape',
+        title: 'Hair Standing Up on Storm Ridge!',
+        context: 'Trekking an exposed hill ridge. Suddenly the hair on your arms stands straight up and your metal zip buzzes — lightning strike is 3–5 seconds away! Lone tall tree is 15m left; low dry ditch is 5m right; shallow wet rock overhang is 18m ahead.',
+        rule: 'Split-Second Survival — Static hair means immediate strike; drop metal, avoid tall rods/shallow overhangs, minimize ground footprint.',
+        timeoutMsg: 'Freezing upright on an electrically charged ridge left you as the tallest lightning rod on the hill!',
+        options: [
+          { text: 'Drop metal gear instantly, dive 5m into the low dry ditch, crouch on balls of feet with heels touching and head low!', pts: 100, tier: 'optimal', why: 'Minimizes height AND ground-current contact area away from tall conductors.' },
+          { text: 'Crouch low right where you are on your foam backpack with feet tightly together.', pts: 75, tier: 'good', why: 'Good insulation instinct, though getting 5m lower off the ridge crest into the dry ditch is even safer.' },
+          { text: 'Sprint into the shallow wet rock cliff overhang to get under solid cover.', pts: 20, tier: 'trap', why: 'False-Shelter Trap: lightning currents jump straight across shallow cave mouths through people inside.' },
+          { text: 'Run right under the 15m lone tall tree for protection.', pts: 0, tier: 'blunder', why: 'A lone tall tree is nature\'s #1 lightning target — lethal side-flash and ground voltage.' }
+        ]
+      },
+      {
+        id: 'v3',
+        cat: 'survival',
+        catLabel: 'Survival & Escape',
+        title: 'Leaking Rowboat — Dump 15 kg in 10s!',
+        context: 'Your small rowboat scrapes a rock 300m from shore in cold choppy water. To keep the rim above waves, you MUST drop 15 kg in 10 seconds! Gear aboard: Metal anchor toolbox (16 kg), Drybag with phones/IDs (4 kg), 2 Life jackets (2 kg), Spare oar (3 kg).',
+        rule: 'Cut Deadweight Decisively — Drop the single non-essential item that clears the 15 kg threshold; never discard flotation or oars.',
+        timeoutMsg: 'Cold waves poured over the low gunwale while you debated item values — swamping the boat 300m offshore!',
+        options: [
+          { text: 'Heave the 16 kg metal anchor toolbox overboard NOW, put life jackets ON immediately, and row straight to shore!', pts: 100, tier: 'optimal', why: 'Clears 15 kg in 2 seconds while keeping oars, IDs, and life-saving buoyancy!' },
+          { text: 'Dump the 16 kg toolbox + 4 kg phone bag together just to be extra light.', pts: 65, tier: 'good', why: 'Saves the boat, though throwing away phones/IDs unnecessarily loses rescue communication onshore.' },
+          { text: 'Keep all gear and scoop water out with your hands while your friend rows.', pts: 25, tier: 'trap', why: 'Denial Trap: hand-bailing loses to wave inflow once freeboard drops too low.' },
+          { text: 'Throw the phone bag (4 kg) + spare oar (3 kg) + life jackets (2 kg) first.', pts: 5, tier: 'blunder', why: 'Only 9 kg (boat STILL sinks!) and you threw away your life jackets!' }
+        ]
+      },
+      {
+        id: 'v4',
+        cat: 'survival',
+        catLabel: 'Survival & Escape',
+        title: 'Unmarked Forest Fork — 25 Mins to Sunset',
+        context: 'Sun sets in 25 minutes; phone battery is 3% (no torch!). You hit an unmarked trail fork and don\'t know whether left or right goes down. Behind you is the exact 20-minute path back to a staffed ranger cabin you passed.',
+        rule: 'Known Safe Harbour > Blind Gamble — Retreating 20 mins into guaranteed shelter beats guessing into pitch darkness.',
+        timeoutMsg: 'Daylight faded at the fork while you hesitated, leaving even the return trail dark!',
+        options: [
+          { text: 'Turn around NOW, send a 5-second location text before 3% dies, and briskly walk the known 20-min path to the ranger cabin.', pts: 100, tier: 'optimal', why: '20-min known trail < 25-min daylight window = 100% safe shelter + preserved emergency ping.' },
+          { text: 'Stay put right at the fork and shout periodically hoping hikers pass.', pts: 50, tier: 'good', why: 'Better than wandering blindly if lost, but unnecessary when a staffed cabin is a known 20 mins behind you!' },
+          { text: 'Walk 8 minutes down the left path first "just to check", then come back if unsure.', pts: 25, tier: 'trap', why: 'Half-Check Trap: burns 16 minutes round-trip and strands you in total darkness.' },
+          { text: 'Jog fast down the right fork because turning back "wastes 20 minutes of progress."', pts: 15, tier: 'blunder', why: 'Sunk-effort ego gets hikers lost miles deep at night.' }
+        ]
+      },
+      {
+        id: 'v5',
+        cat: 'survival',
+        catLabel: 'Survival & Escape',
+        title: 'Kitchen Kadhai Oil Fire!',
+        context: 'Cooking oil in a deep kadhai erupts into tall flames on the gas stove! Overhead exhaust fan is sucking flames toward wooden cabinets. A flat steel lid is on the counter; a bucket of water is by your feet.',
+        rule: 'Core Physics Over Panic — Smother oxygen + kill gas fuel; water in 300°C oil causes a steam-fireball explosion.',
+        timeoutMsg: 'Flames got pulled into the greasy overhead exhaust hood while you stood frozen!',
+        options: [
+          { text: 'Turn the gas burner knob OFF, slide the flat steel lid horizontally over the kadhai, and switch exhaust fan OFF!', pts: 100, tier: 'optimal', why: 'Cuts heat input, starves oxygen in 3 seconds, and stops upward draft.' },
+          { text: 'Slide the steel lid over the kadhai first, then step back and shut off the main gas valve.', pts: 85, tier: 'good', why: 'Very safe sequence if the burner knob looks close to the flames!' },
+          { text: 'Run downstairs to ask neighbors if anyone owns a kitchen fire extinguisher.', pts: 25, tier: 'trap', why: 'Leave-the-Room Trap: 90 seconds unattended lets flames engulf overhead cabinets with gas still flowing.' },
+          { text: 'Splash half the bucket of water onto the burning oil immediately.', pts: 0, tier: 'blunder', why: 'Water flash-boils 1,700× in volume under hot oil, blasting burning oil across the entire room.' }
+        ]
+      },
+      {
+        id: 'v6',
+        cat: 'survival',
+        catLabel: 'Survival & Escape',
+        title: 'Stuck Elevator Half-Floor Gap',
+        context: 'Power cuts; old elevator stops stuck between Floor 3 and 4, leaving a narrow 45 cm crawl gap to Floor 3\'s hallway. Your friend panics and tries prying the doors to wiggle out right now! Wired intercom & alarm bell work.',
+        rule: 'Eliminate Lethal Impulse First — Inside a closed elevator cab is safe; crawling through a half-floor gap is deadly if power returns.',
+        timeoutMsg: 'Your friend got halfway into the narrow shaft gap right when backup power hummed on the cables!',
+        options: [
+          { text: 'Pull your friend firmly back inside NOW ("Never crawl half-floors!"), press the wired intercom/alarm, and pace slow breaths.', pts: 100, tier: 'optimal', why: 'Prevents the #1 fatal elevator accident (sudden car movement on power restore) and alerts technicians.' },
+          { text: 'Sit your friend down on the cab floor first to calm down, then press the alarm bell after 2 minutes.', pts: 70, tier: 'good', why: 'Keeps them safe inside, though hitting the alarm immediately saves rescue response time.' },
+          { text: 'Wait quietly for 10 minutes first to see if electricity comes back on its own before ringing the alarm.', pts: 30, tier: 'trap', why: 'Passive Wait Trap: staff may assume the elevator is empty during a power cut.' },
+          { text: 'Hold the doors open and boost your friend out through the 45 cm gap fast.', pts: 0, tier: 'blunder', why: 'Sudden power/brake restoration moves the steel cab instantly without warning.' }
+        ]
+      },
+
+      // --- REAL-LIFE PRIORITY CLASHES (6 — Directly addressing Tuition vs School & Exam Paralysis!) ---
+      {
+        id: 'p1',
+        cat: 'priorities',
+        catLabel: 'School/Tuition Clashes',
+        title: 'Tomorrow 8 AM: School Board Practical vs. Tuition Mock',
+        context: 'Tomorrow 8:00 AM: School has an official Internal Practical (20 final marks, mandatory attendance) AND Tuition sir just announced a "Compulsory Surprise Test" at 8:30 AM! Your friend says: "Can\'t tell now, let\'s think tomorrow morning."',
+        rule: 'Rule 01 · One-Way vs. Two-Way Door — Official school marks are permanent; tuition mock papers can always be written at 5 PM!',
+        timeoutMsg: 'Deciding "tomorrow morning" meant waking up unprepared at 7:40 AM with no lab coat AND an angry un-notified tuition sir!',
+        options: [
+          { text: 'Commit to School Practical TONIGHT + message Tuition sir respectfully now asking to write the mock paper at 5 PM.', pts: 100, tier: 'optimal', why: 'Protects permanent marksheet grades AND shows proactive responsibility to your tuition teacher tonight.' },
+          { text: 'Commit to School Practical tonight and collect the tuition test paper from a friend tomorrow evening.', pts: 75, tier: 'good', why: 'Right priority call, though messaging the tuition teacher ahead of time avoids friction.' },
+          { text: 'Attend 30 mins of Tuition at 8:30 AM, then rush late to School Practical at 9:15 AM.', pts: 20, tier: 'trap', why: 'Classic Half-Both Trap: leaves the tuition test unfinished AND gets you barred from the school lab!' },
+          { text: 'Skip the official School Practical because Tuition sir scolds louder in class.', pts: 15, tier: 'blunder', why: 'Trading 20 permanent board marks to avoid 2 minutes of temporary discomfort.' }
+        ]
+      },
+      {
+        id: 'p2',
+        cat: 'priorities',
+        catLabel: 'School/Tuition Clashes',
+        title: 'Night Before Exam — 2.5 Hours Left Before Sleep',
+        context: 'Exam starts in 9 hours (9 AM tomorrow). Two untouched chapters remain: Chapter A = 18 marks (medium formulas, takes 2 hrs); Chapter B = 6 marks (long derivations, takes 3 hrs). You have 2.5 hours left before needing 6.5 hrs sleep.',
+        rule: '80/20 ROI Triage — Lock in 9 marks/hour + brain sharpness tomorrow; never trade sleep across 80 marks for 6 stubborn marks.',
+        timeoutMsg: '45 minutes disappeared rearranging study schedules on paper instead of studying Chapter A!',
+        options: [
+          { text: 'Finish 18-mark Chapter A completely (2 hrs), skim Chapter B definitions for 30 mins, then SLEEP 6.5 hours!', pts: 100, tier: 'optimal', why: 'Captures ~20 marks + keeps calculation accuracy sharp across the entire 100-mark exam.' },
+          { text: 'Do Chapter A (2 hrs) and go straight to sleep without touching Chapter B.', pts: 80, tier: 'good', why: 'Very disciplined ROI and rest prioritization!' },
+          { text: 'Pull an all-nighter until 5 AM to finish both chapters on 2 hours of sleep.', pts: 25, tier: 'trap', why: 'Grind Illusion Trap: 2-hour sleep causes silly errors costing 20+ marks on chapters you ALREADY knew!' },
+          { text: 'Start with harder 6-mark Chapter B first "to get the tough one over with."', pts: 15, tier: 'blunder', why: 'Eats all 2.5 hours for 6 marks while leaving an 18-mark goldmine zeroed out.' }
+        ]
+      },
+      {
+        id: 'p3',
+        cat: 'priorities',
+        catLabel: 'School/Tuition Clashes',
+        title: 'Stuck 8 Minutes on a 5-Mark Exam Question!',
+        context: 'Mid-exam (180 marks in 180 minutes = 1 min/mark). You\'ve spent 8 minutes stuck on tricky 5-mark Question #3 and the numbers won\'t cancel — while 110 marks of straightforward questions are still waiting ahead!',
+        rule: 'Rule 06 · Cut Sunk Time Fast — Never burn 15 minutes rescuing 5 marks when 15 easy marks sit untouched at the back.',
+        timeoutMsg: 'Another 6 minutes slipped away staring at Q3, forcing wild panic-guessing on the final 20-mark section!',
+        options: [
+          { text: 'Circle Q3 immediately, leave partial steps untouched (half page blank), jump straight to Q4 NOW!', pts: 100, tier: 'optimal', why: 'Protects 110 marks ahead, keeps partial step-marks intact, and lets your subconscious reset for the end.' },
+          { text: 'Write down the final formula clearly under your steps in 15s for step-marks, then jump to Q4.', pts: 85, tier: 'good', why: 'Smart 15-second salvage as long as you strictly move on immediately.' },
+          { text: 'Give it "just 5 more minutes" since you already spent 8 minutes and feel close.', pts: 25, tier: 'trap', why: 'Sunk-Time Trap: "5 more minutes" turns into 18 minutes and wrecks pacing for the rest of the paper.' },
+          { text: 'Scratch out all 8 minutes of partial rough steps in frustration and move to Q4.', pts: 35, tier: 'blunder', why: 'Destroys 2–3 guaranteed step-marks you already earned!' }
+        ]
+      },
+      {
+        id: 'p4',
+        cat: 'priorities',
+        catLabel: 'School/Tuition Clashes',
+        title: '7:30 PM Friends Downstairs vs. 11:59 PM Portal Lock',
+        context: 'It\'s 7:30 PM. Friends honk outside: "Come for momos & a ride, back quick!" Your graded assignment portal locks automatically at 11:59 PM tonight — and you genuinely have 2.5 hours of work + 30m upload left.',
+        rule: 'Hard Deadline > FOMO — A crisp 5-second "No, I\'m in this weekend!" beats stressful stalling or missed portals.',
+        timeoutMsg: 'You stood downstairs chatting for 35 minutes trying to decide — losing your buffer without even enjoying the outing!',
+        options: [
+          { text: 'Give a warm, instant 5-second answer: "Portal locks at 11:59 bro, count me in Saturday!" and start at 7:31 PM.', pts: 100, tier: 'optimal', why: 'Finishes cleanly by 10:30 PM with zero upload panic and respects your friends\' time.' },
+          { text: 'Say quick hi downstairs for 5 minutes max with a phone alarm, then lock in at 7:35 PM.', pts: 75, tier: 'good', why: 'Works ONLY if you actually walk back upstairs when the 5-min alarm rings!' },
+          { text: 'Go out "just for 45 minutes" promising yourself you\'ll type super fast at 10 PM.', pts: 25, tier: 'trap', why: 'Optimism Bias Trap: group rides never end in 45 mins; starting at 10:15 PM hits portal lock.' },
+          { text: 'Tell friends "Wait outside 20 minutes while I see how hard the assignment is."', pts: 20, tier: 'blunder', why: 'Leaves friends annoyed on the street AND ruins your concentration.' }
+        ]
+      },
+      {
+        id: 'p5',
+        cat: 'priorities',
+        catLabel: 'School/Tuition Clashes',
+        title: 'Missing Admit Card — 45 Mins to Exam Gate Lock!',
+        context: '8:15 AM: Exam gate closes STRICTLY at 9:00 AM (20-min ride away). You can\'t find your printed Admit Card on your desk! PDF is on your phone, and a ₹5 Xerox/print shop is right outside the exam center gate.',
+        rule: 'Solve Moving Forward — Never gamble an irreversible 9:00 AM gate lock hunting a ₹5 piece of paper you can reprint en route.',
+        timeoutMsg: '25 minutes vanished tearing drawers apart — you hit morning traffic and reached a locked exam gate at 9:04 AM!',
+        options: [
+          { text: 'Do a 60-second desk sweep MAX, grab ID card, leave NOW, and print 2 fresh copies outside the gate at 8:38 AM!', pts: 100, tier: 'optimal', why: 'Zero gate-lock risk + 22 minutes of buffer at the center.' },
+          { text: 'WhatsApp the PDF to the print shop / friend already at the center while leaving the house right now.', pts: 90, tier: 'good', why: 'Even faster execution while moving forward!' },
+          { text: 'Dump out every bag and cupboard at home for 20 minutes to find the original printout.', pts: 20, tier: 'trap', why: 'Panic Search Trap: risks the entire exam to save ₹5 at the print shop.' },
+          { text: 'Go straight to the gate without printing and argue with the guard using your phone screen.', pts: 35, tier: 'blunder', why: 'Phones aren\'t allowed inside and guards reject screens when a print shop is across the street.' }
+        ]
+      },
+      {
+        id: 'p6',
+        cat: 'priorities',
+        catLabel: 'School/Tuition Clashes',
+        title: 'Cracked Phone Touch 36 Hrs Before Outstation Camp',
+        context: 'Leaving tomorrow evening for a 4-day outstation study camp (tickets, UPI, OTPs, maps on phone). Top 25% of touch screen stopped responding! Trusted local shop fixes in 1 hr for ₹1,800; Official center takes 5 days for ₹5,000.',
+        rule: 'Mission Readiness > Perfection — A working tool on time beats an official part arriving 3 days after you leave.',
+        timeoutMsg: 'Shops closed while you watched comparison videos — and your screen went 100% black on the train!',
+        options: [
+          { text: 'Back up data right now and take the 1-hour ₹1,800 local screen fix today so 100% touch works for the trip!', pts: 100, tier: 'optimal', why: 'Secures data + guarantees reliable navigation/UPI/OTPs before departure.' },
+          { text: 'Move Tickets/UPI apps to a spare old home phone tonight and keep current phone backed up.', pts: 75, tier: 'good', why: 'Solid backup if a working spare phone is genuinely available at home.' },
+          { text: 'Watch comparison videos for 24 hours trying to decide if the crack will spread or not.', pts: 20, tier: 'trap', why: 'Overthinking Loop: burns your repair window and gambles stranding yourself mid-trip.' },
+          { text: 'Submit phone to the 5-day official center and travel 4 days outstation with no smartphone.', pts: 25, tier: 'blunder', why: 'Optimizes screen brand at the expense of basic travel safety and coordination.' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       GAME STATE & ENGINE
+       ========================================================================= */
+    const state = {
+      mode: 'duel_same',      // 'duel_same' | 'duel_alt' | 'solo'
+      timeLimit: 12,          // seconds
+      category: 'all',
+      totalRounds: 5,
+      useBriefing: true,      // 4.5s read window first
+      players: [
+        { name: 'You', score: 0, times: [], tiers: [], timeouts: 0 },
+        { name: 'Friend', score: 0, times: [], tiers: [], timeouts: 0 }
+      ],
+      deck: [],
+      roundIdx: 0,
+      currentScenario: null,
+      shuffledOptions: [],
+      phase: 'idle',          // 'briefing' | 'clock' | 'handoff' | 'reveal'
+      activePlayerIdx: 0,
+      roundPicks: [null, null], // { optIdx, elapsed, timedOut, earnedPts }
+      timerRaf: null,
+      briefingTimeout: null,
+      clockStartMs: 0,
+      lastWholeSec: -1,
+      playedIds: new Set()
+    };
+
+    function clearAllTimers() {
+      if (state.timerRaf) {
+        cancelAnimationFrame(state.timerRaf);
+        state.timerRaf = null;
+      }
+      if (state.briefingTimeout) {
+        clearTimeout(state.briefingTimeout);
+        state.briefingTimeout = null;
+      }
+      if (spotState.raf) {
+        cancelAnimationFrame(spotState.raf);
+        spotState.raf = null;
+      }
+    }
+
+    function switchTab(tabId) {
+      clearAllTimers();
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'tab-' + tabId);
+      });
+      if (tabId === 'arena' && state.phase !== 'idle') {
+        // Safely return to setup if user switched away mid-timer
+        abortMatch(true);
+      }
+      if (tabId === 'spotcheck') {
+        resetSpotView();
+      }
+      if (tabId === 'stats') {
+        renderStatsTab();
+      }
+    }
+
+    /* Setup Controls */
+    function selectMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.classList.toggle('selected', c.dataset.mode === mode);
+      });
+      const p2Group = document.getElementById('p2InputGroup');
+      const row = document.getElementById('playerInputsRow');
+      if (mode === 'solo') {
+        p2Group.style.display = 'none';
+        row.classList.add('single');
+      } else {
+        p2Group.style.display = 'block';
+        row.classList.remove('single');
+      }
+    }
+
+    function selectTime(sec) {
+      state.timeLimit = sec;
+      document.querySelectorAll('[data-time]').forEach(b => {
+        b.classList.toggle('selected', Number(b.dataset.time) === sec);
+      });
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('selected', b.dataset.cat === cat);
+      });
+    }
+
+    function selectRounds(r) {
+      state.totalRounds = r;
+      document.querySelectorAll('[data-rounds]').forEach(b => {
+        b.classList.toggle('selected', Number(b.dataset.rounds) === r);
+      });
+    }
+
+    function toggleBriefingMode() {
+      state.useBriefing = !state.useBriefing;
+      const btn = document.getElementById('briefingToggleBtn');
+      btn.textContent = state.useBriefing ? 'ON (Fair Read)' : 'OFF (Instant)';
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getSpeedMultiplier() {
+      if (state.timeLimit <= 7) return 1.4;
+      if (state.timeLimit <= 12) return 1.2;
+      return 1.0;
+    }
+
+    function startMatch() {
+      getAudioCtx(); // unlock audio on gesture
+      const p1Name = (document.getElementById('p1NameInput').value || '').trim() || 'Player 1';
+      const p2Name = (document.getElementById('p2NameInput').value || '').trim() || 'Friend';
+
+      state.players = [
+        { name: p1Name, score: 0, times: [], tiers: [], timeouts: 0 }
+      ];
+      if (state.mode !== 'solo') {
+        state.players.push({ name: p2Name, score: 0, times: [], tiers: [], timeouts: 0 });
+      }
+
+      // Build scenario deck (prefer unplayed scenarios first!)
+      let pool = state.category === 'all'
+        ? SCENARIOS.slice()
+        : SCENARIOS.filter(s => s.cat === state.category);
+
+      const unplayed = shuffleArray(pool.filter(s => !state.playedIds.has(s.id)));
+      const played = shuffleArray(pool.filter(s => state.playedIds.has(s.id)));
+      let combined = [...unplayed, ...played];
+
+      // In alternating 2P mode, ensure even turn count so both players get equal turns!
+      let targetCount = state.totalRounds;
+      if (state.mode === 'duel_alt' && targetCount % 2 !== 0) {
+        targetCount += 1;
+      }
+      // Repeat shuffled pool only if user picked 8/10 rounds on a 6-scenario single pack
+      while (combined.length < targetCount) {
+        combined = combined.concat(shuffleArray(pool));
+      }
+
+      state.deck = combined.slice(0, targetCount);
+      state.roundIdx = 0;
+
+      document.getElementById('arena-setup').style.display = 'none';
+      document.getElementById('arena-summary').style.display = 'none';
+      document.getElementById('arena-play').style.display = 'block';
+
+      sfxLockIn();
+      loadRound();
+    }
+
+    function abortMatch(silent = false) {
+      clearAllTimers();
+      state.phase = 'idle';
+      document.getElementById('arena-play').style.display = 'none';
+      document.getElementById('arena-summary').style.display = 'none';
+      document.getElementById('arena-setup').style.display = 'block';
+    }
+
+    function updateHud() {
+      const total = state.deck.length;
+      document.getElementById('hudRoundText').textContent = `ROUND ${state.roundIdx + 1} / ${total}`;
+      document.getElementById('hudCatText').textContent = state.currentScenario.catLabel;
+
+      const scoresEl = document.getElementById('hudScores');
+      scoresEl.innerHTML = state.players.map((p, idx) => {
+        const isTurn = (state.phase === 'clock' || state.phase === 'briefing') && state.activePlayerIdx === idx;
+        return `
+          <div class="score-pill ${isTurn ? 'active-turn' : ''}">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="score-val">${p.score} pts</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadRound() {
+      clearAllTimers();
+      const scen = state.deck[state.roundIdx];
+      state.currentScenario = scen;
+      state.playedIds.add(scen.id);
+      state.shuffledOptions = shuffleArray(scen.options);
+      state.roundPicks = [null, null];
+
+      if (state.mode === 'duel_same' || state.mode === 'solo') {
+        state.activePlayerIdx = 0;
+      } else {
+        // Alternating turns
+        state.activePlayerIdx = state.roundIdx % 2;
+      }
+
+      document.getElementById('stageCard').classList.remove('danger-pulse');
+      document.getElementById('scenarioTitle').textContent = scen.title;
+      document.getElementById('scenarioContext').textContent = scen.context;
+
+      if (state.useBriefing) {
+        startBriefingPhase();
+      } else {
+        startClockPhase();
+      }
+    }
+
+    function startBriefingPhase() {
+      state.phase = 'briefing';
+      updateHud();
+
+      const who = state.mode === 'duel_same'
+        ? `${state.players[0].name} & ${state.players[1].name} — Read Situation`
+        : `${state.players[state.activePlayerIdx].name} — Read Situation`;
+
+      document.getElementById('turnBanner').textContent = `📖 ${who}`;
+      const clockEl = document.getElementById('clockReadout');
+      clockEl.textContent = `${state.timeLimit}.0s`;
+      clockEl.className = 'clock-readout';
+
+      const fillEl = document.getElementById('timerFill');
+      fillEl.style.width = '100%';
+      fillEl.className = 'timer-fill';
+
+      const area = document.getElementById('stageDynamicArea');
+      const starterName = state.players[state.activePlayerIdx].name;
+      area.innerHTML = `
+        <div class="briefing-box">
+          <div class="briefing-note">
+            Absorb the situation! Choices &amp; <strong>${state.timeLimit}s pressure clock</strong> unlock automatically in <span id="briefCountdown">4.5</span>s...
+          </div>
+          <button class="primary-cta" style="max-width:360px; margin:0 auto;" onclick="startClockPhase()">
+            UNLOCK CHOICES FOR ${escapeHtml(starterName.toUpperCase())} NOW →
+          </button>
+        </div>
+      `;
+
+      const startB = performance.now();
+      const dur = 4500;
+      function tickBrief(now) {
+        if (state.phase !== 'briefing') return;
+        const rem = Math.max(0, (dur - (now - startB)) / 1000);
+        const span = document.getElementById('briefCountdown');
+        if (span) span.textContent = rem.toFixed(1);
+        if (rem <= 0) {
+          startClockPhase();
+        } else {
+          state.timerRaf = requestAnimationFrame(tickBrief);
+        }
+      }
+      state.timerRaf = requestAnimationFrame(tickBrief);
+    }
+
+    function startClockPhase() {
+      clearAllTimers();
+      state.phase = 'clock';
+      state.lastWholeSec = Math.ceil(state.timeLimit);
+      updateHud();
+
+      const pName = state.players[state.activePlayerIdx].name;
+      const lookAwayNote = (state.mode === 'duel_same' && state.activePlayerIdx === 0)
+        ? ` (${state.players[1].name}, don't peek!)`
+        : '';
+
+      document.getElementById('turnBanner').textContent = `⚡ ${pName.toUpperCase()}'S CALL — DECIDE NOW!${lookAwayNote}`;
+
+      const letters = ['1', '2', '3', '4'];
+      const area = document.getElementById('stageDynamicArea');
+      area.innerHTML = `
+        <div class="options-grid">
+          ${state.shuffledOptions.map((opt, idx) => `
+            <button class="option-btn" onclick="submitChoice(${idx})">
+              <span class="option-key">${letters[idx]}</span>
+              <span class="option-text">${escapeHtml(opt.text)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      state.clockStartMs = performance.now();
+      const limitMs = state.timeLimit * 1000;
+
+      function tickClock(now) {
+        if (state.phase !== 'clock') return;
+        const elapsedMs = now - state.clockStartMs;
+        const remMs = Math.max(0, limitMs - elapsedMs);
+        const remSec = remMs / 1000;
+        const pct = (remMs / limitMs) * 100;
+
+        const clockEl = document.getElementById('clockReadout');
+        const fillEl = document.getElementById('timerFill');
+        const cardEl = document.getElementById('stageCard');
+
+        clockEl.textContent = remSec.toFixed(1) + 's';
+        fillEl.style.width = pct + '%';
+
+        const whole = Math.ceil(remSec);
+        if (whole < state.lastWholeSec && whole > 0) {
+          state.lastWholeSec = whole;
+          if (whole <= 4) sfxTick(true);
+          else if (whole <= 7) sfxTick(false);
+        }
+
+        if (remSec <= 3.0) {
+          clockEl.className = 'clock-readout critical';
+          fillEl.className = 'timer-fill critical';
+          cardEl.classList.add('danger-pulse');
+        } else if (remSec <= state.timeLimit * 0.45) {
+          clockEl.className = 'clock-readout warn';
+          fillEl.className = 'timer-fill warn';
+        } else {
+          clockEl.className = 'clock-readout';
+          fillEl.className = 'timer-fill';
+          cardEl.classList.remove('danger-pulse');
+        }
+
+        if (remMs <= 0) {
+          handleTimeout();
+        } else {
+          state.timerRaf = requestAnimationFrame(tickClock);
+        }
+      }
+
+      state.timerRaf = requestAnimationFrame(tickClock);
+    }
+
+    function calculateEarnedPoints(basePts, elapsedSec) {
+      if (basePts <= 0) return 0;
+      const speedRatio = Math.max(0, (state.timeLimit - elapsedSec) / state.timeLimit);
+      // Speed bonus ONLY rewards quality decisions (scales by basePts/100) so blind guessing fast doesn't beat smart thinking!
+      const speedBonus = Math.round(45 * speedRatio * (basePts / 100) * getSpeedMultiplier());
+      return Math.round(basePts + speedBonus);
+    }
+
+    function submitChoice(optIdx) {
+      if (state.phase !== 'clock') return;
+      clearAllTimers();
+      document.getElementById('stageCard').classList.remove('danger-pulse');
+
+      const elapsed = Math.min(state.timeLimit, Math.max(0.2, (performance.now() - state.clockStartMs) / 1000));
+      const chosen = state.shuffledOptions[optIdx];
+      const earned = calculateEarnedPoints(chosen.pts, elapsed);
+
+      const pIdx = state.activePlayerIdx;
+      const player = state.players[pIdx];
+      player.score += earned;
+      player.times.push(elapsed);
+      player.tiers.push(chosen.tier);
+
+      state.roundPicks[pIdx] = {
+        optIdx,
+        elapsed,
+        timedOut: false,
+        earnedPts: earned,
+        tier: chosen.tier
+      };
+
+      if (state.mode === 'duel_same' && pIdx === 0) {
+        sfxLockIn();
+        showHandoffScreen();
+      } else {
+        if (chosen.tier === 'optimal') sfxOptimal();
+        else sfxLockIn();
+        showRevealScreen();
+      }
+    }
+
+    function handleTimeout() {
+      if (state.phase !== 'clock') return;
+      clearAllTimers();
+      document.getElementById('stageCard').classList.remove('danger-pulse');
+      sfxTimeout();
+
+      const pIdx = state.activePlayerIdx;
+      const player = state.players[pIdx];
+      player.timeouts += 1;
+      player.times.push(state.timeLimit);
+      player.tiers.push('timeout');
+
+      state.roundPicks[pIdx] = {
+        optIdx: -1,
+        elapsed: state.timeLimit,
+        timedOut: true,
+        earnedPts: 0,
+        tier: 'timeout'
+      };
+
+      if (state.mode === 'duel_same' && pIdx === 0) {
+        showHandoffScreen();
+      } else {
+        showRevealScreen();
+      }
+    }
+
+    function showHandoffScreen() {
+      state.phase = 'handoff';
+      state.activePlayerIdx = 1;
+      updateHud();
+
+      const p1 = state.players[0];
+      const p2 = state.players[1];
+      const pick1 = state.roundPicks[0];
+      const statusLine = pick1.timedOut
+        ? `⏰ ${escapeHtml(p1.name)} ran out of time (0.0s)!`
+        : `🔒 ${escapeHtml(p1.name)} locked a secret choice in ${pick1.elapsed.toFixed(1)}s!`;
+
+      document.getElementById('turnBanner').textContent = `🔄 PASS TO ${p2.name.toUpperCase()}`;
+      document.getElementById('clockReadout').textContent = `${state.timeLimit}.0s`;
+      document.getElementById('clockReadout').className = 'clock-readout';
+      document.getElementById('timerFill').style.width = '100%';
+      document.getElementById('timerFill').className = 'timer-fill';
+
+      document.getElementById('stageDynamicArea').innerHTML = `
+        <div class="handoff-box">
+          <div class="handoff-title">${statusLine}</div>
+          <p class="handoff-sub">
+            Hand the device to <strong>${escapeHtml(p2.name)}</strong>. Same scenario, fresh <strong>${state.timeLimit}s</strong> clock — no "will tell later"!
+          </p>
+          <button id="handoffStartBtn" class="primary-cta" style="max-width:340px; margin:0 auto; opacity:0.65;" disabled onclick="startClockPhase()">
+            START ${escapeHtml(p2.name.toUpperCase())}'S ${state.timeLimit}s CLOCK →
+          </button>
+        </div>
+      `;
+      setTimeout(() => {
+        const btn = document.getElementById('handoffStartBtn');
+        if (btn) {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      }, 400);
+    }
+
+    function tierLabelText(tier, pts) {
+      if (tier === 'optimal') return `★ Optimal Call (${pts} base)`;
+      if (tier === 'good') return `✓ Solid Backup (${pts} base)`;
+      if (tier === 'trap') return `⚠ Hesitation / Compromise Trap (${pts} base)`;
+      return `✕ Critical Blunder (${pts} base)`;
+    }
+
+    function showRevealScreen() {
+      state.phase = 'reveal';
+      updateHud();
+
+      document.getElementById('turnBanner').textContent = '📊 TACTICAL DEBRIEF & BREAKDOWN';
+
+      // Check if anyone timed out
+      let timeoutBannerHtml = '';
+      const timedOutNames = [];
+      state.roundPicks.forEach((pk, idx) => {
+        if (pk && pk.timedOut) timedOutNames.push(state.players[idx].name);
+      });
+      if (timedOutNames.length > 0) {
+        timeoutBannerHtml = `
+          <div class="timeout-alert">
+            <strong>⏰ "WILL TELL LATER" PENALTY (${escapeHtml(timedOutNames.join(' & '))} — 0 pts):</strong>
+            ${escapeHtml(state.currentScenario.timeoutMsg)}
+          </div>
+        `;
+      }
+
+      const optionsHtml = state.shuffledOptions.map((opt, idx) => {
+        const badges = [];
+        state.roundPicks.forEach((pk, pIdx) => {
+          if (pk && pk.optIdx === idx) {
+            const pName = state.players[pIdx].name;
+            badges.push(`
+              <span class="player-pick-chip ${pIdx === 1 ? 'p2' : ''}">
+                ${escapeHtml(pName)} · ${pk.elapsed.toFixed(1)}s · +${pk.earnedPts} pts
+              </span>
+            `);
+          }
+        });
+
+        return `
+          <div class="reveal-option tier-${opt.tier}">
+            <div class="reveal-top">
+              <span class="tier-badge">${tierLabelText(opt.tier, opt.pts)}</span>
+              <div class="picks-row">${badges.join('')}</div>
+            </div>
+            <div style="font-weight:700; font-size:0.95rem;">${escapeHtml(opt.text)}</div>
+            <div class="reveal-why">${escapeHtml(opt.why)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const isLast = state.roundIdx >= state.deck.length - 1;
+      const nextBtnText = isLast ? 'VIEW FINAL DIAGNOSTIC & WINNER 🏆' : 'NEXT HIGH-PRESSURE SCENARIO →';
+
+      document.getElementById('stageDynamicArea').innerHTML = `
+        ${timeoutBannerHtml}
+        <div>${optionsHtml}</div>
+        <div class="rule-callout">
+          <div class="rule-callout-label">⚡ 3-Second Mental Shortcut</div>
+          <div class="rule-callout-text">${escapeHtml(state.currentScenario.rule)}</div>
+        </div>
+        <button class="primary-cta" onclick="nextRound()">
+          <span>${nextBtnText}</span>
+        </button>
+      `;
+    }
+
+    function nextRound() {
+      if (state.roundIdx >= state.deck.length - 1) {
+        finishMatch();
+      } else {
+        state.roundIdx += 1;
+        loadRound();
+      }
+    }
+
+    /* =========================================================================
+       COGNITIVE DIAGNOSTIC & END-OF-MATCH SUMMARY
+       ========================================================================= */
+    function buildPlayerDiagnosis(p) {
+      const total = p.tiers.length || 1;
+      const optimalCnt = p.tiers.filter(t => t === 'optimal').length;
+      const goodCnt = p.tiers.filter(t => t === 'good').length;
+      const trapCnt = p.tiers.filter(t => t === 'trap').length;
+      const blunderCnt = p.tiers.filter(t => t === 'blunder').length;
+      const avgTime = p.times.reduce((a, b) => a + b, 0) / total;
+      const optimalPct = Math.round((optimalCnt / total) * 100);
+      const smartPct = Math.round(((optimalCnt + goodCnt) / total) * 100);
+
+      let badge = '🎯 Balanced Tactician';
+      let tip = '';
+
+      if (p.timeouts > 0 || trapCnt >= Math.ceil(total * 0.4)) {
+        badge = '⏳ Overthinker / Delay-Trap Prone';
+        tip = `You got caught ${p.timeouts} time(s) by the clock and ${trapCnt} time(s) by "wait / do half-both" traps. Cure: Ask ONE question first — "Which choice has an irreversible loss?" — and commit 100% in 5 seconds!`;
+      } else if (optimalPct >= 75 && avgTime <= state.timeLimit * 0.55) {
+        badge = '⚡ Elite Split-Second Commander';
+        tip = `Razor-sharp! ${optimalPct}% optimal calls in just ${avgTime.toFixed(1)}s average. Push yourself to the 7-Second Extreme clock next round!`;
+      } else if (smartPct >= 80) {
+        badge = '🧠 Calculated Strategist';
+        tip = `High decision quality (${smartPct}% strong calls) with zero panic! Now shave 1.5 seconds off your clock by spotting the "One-Way Door" immediately.`;
+      } else if (avgTime < state.timeLimit * 0.35 && blunderCnt > 0) {
+        badge = '🔥 Impulse Gambler';
+        tip = `You decide super fast (${avgTime.toFixed(1)}s!), which beats hesitation — now take 1.5 extra seconds to eliminate lethal hazards before tapping.`;
+      } else {
+        tip = `Solid foundation (${optimalPct}% optimal, ${avgTime.toFixed(1)}s avg). Keep practicing the 5 Fast Rules to turn tricky trade-offs into automatic instincts.`;
+      }
+
+      return { optimalCnt, trapCnt, avgTime, optimalPct, badge, tip, total };
+    }
+
+    function finishMatch() {
+      clearAllTimers();
+      state.phase = 'idle';
+      sfxOptimal();
+
+      document.getElementById('arena-play').style.display = 'none';
+      const sumEl = document.getElementById('arena-summary');
+      sumEl.style.display = 'block';
+
+      let headline = '';
+      let subline = '';
+      if (state.players.length === 2) {
+        const [p1, p2] = state.players;
+        if (p1.score > p2.score) {
+          headline = `🏆 ${escapeHtml(p1.name)} Wins the Tactical Duel!`;
+          subline = `${p1.score} pts vs ${p2.score} pts — Fast clarity under fire.`;
+        } else if (p2.score > p1.score) {
+          headline = `🏆 ${escapeHtml(p2.name)} Wins the Tactical Duel!`;
+          subline = `${p2.score} pts vs ${p1.score} pts — Decisive under the clock!`;
+        } else {
+          headline = `🤝 Dead-Even Tactical Draw (${p1.score} pts)!`;
+          subline = `Play a 7-second sudden-death rematch to break the tie!`;
+        }
+      } else {
+        const p1 = state.players[0];
+        headline = `⚡ Solo Blitz Complete: ${p1.score} Points!`;
+        subline = `${state.deck.length} high-pressure scenarios cleared on the ${state.timeLimit}s clock.`;
+      }
+
+      // Save match log
+      const history = safeStorage.get('split_second_history', []);
+      history.unshift({
+        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        mode: state.mode === 'solo' ? 'Solo Blitz' : (state.mode === 'duel_same' ? '2P Blind Duel' : '2P Rapid-Fire'),
+        clock: state.timeLimit + 's',
+        summary: state.players.map(p => {
+          const d = buildPlayerDiagnosis(p);
+          return `${p.name}: ${p.score} pts (${d.optimalPct}% optimal, ${d.avgTime.toFixed(1)}s avg)`;
+        }).join(' · ')
+      });
+      safeStorage.set('split_second_history', history.slice(0, 20));
+
+      const cardsHtml = state.players.map(p => {
+        const d = buildPlayerDiagnosis(p);
+        return `
+          <div class="profile-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h3 style="font-size:1.2rem; font-weight:800;">${escapeHtml(p.name)}</h3>
+              <span class="badge-pill" style="margin:0;">${d.badge}</span>
+            </div>
+
+            <div class="stat-grid-4">
+              <div class="stat-cell">
+                <div class="stat-cell-val" style="color:var(--cyan-bright);">${p.score}</div>
+                <div class="stat-cell-lbl">Total Score</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-val" style="color:var(--emerald);">${d.optimalPct}%</div>
+                <div class="stat-cell-lbl">Optimal Calls (${d.optimalCnt}/${d.total})</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-val">${d.avgTime.toFixed(1)}s</div>
+                <div class="stat-cell-lbl">Avg Decision Speed</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-cell-val" style="color:${p.timeouts + d.trapCnt > 0 ? 'var(--amber)' : 'var(--emerald)'};">
+                  ${p.timeouts} / ${d.trapCnt}
+                </div>
+                <div class="stat-cell-lbl">Timeouts / Delay Traps</div>
+              </div>
+            </div>
+
+            <div class="coach-tip">
+              <strong>Personal Coaching Note:</strong> ${escapeHtml(d.tip)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      sumEl.innerHTML = `
+        <div class="winner-hero">
+          <span class="badge-pill">Match Debrief Complete</span>
+          <h2 class="hero-title" style="margin-bottom:6px;">${headline}</h2>
+          <p style="color:var(--text-soft);">${escapeHtml(subline)}</p>
+        </div>
+
+        <div class="profile-cards">${cardsHtml}</div>
+
+        <div class="btn-row">
+          <button class="primary-cta" style="max-width:320px;" onclick="startMatch()">
+            PLAY REMATCH (FRESH SCENARIOS) →
+          </button>
+          <button class="secondary-btn" onclick="abortMatch()">
+            Change Mode / Timer Settings
+          </button>
+          <button class="secondary-btn" onclick="switchTab('spotcheck')">
+            Test a Real-Life Dilemma Live ⏱️
+          </button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TAB 2: LIVE SPOT-CHECK REAL DILEMMA RESOLVER
+       ========================================================================= */
+    const SPOT_PRESETS = [
+      {
+        q: 'Tomorrow morning clash: Attend School Practical/Exam OR go to Morning Tuition?',
+        a: 'Attend School & copy Tuition notes at 5 PM',
+        b: 'Go to Tuition & skip School tomorrow',
+        f1: 'A', f2: 'A', f3: 'A'
+      },
+      {
+        q: 'School unit exam tomorrow: Give the exam with 65% prep OR skip school to sit home?',
+        a: 'Give the School Exam (test real recall under pressure)',
+        b: 'Skip the School Exam because prep isn\'t 100%',
+        f1: 'A', f2: 'A', f3: 'A'
+      },
+      {
+        q: '2 hours tonight: Master high-weightage formulas OR start a huge low-weightage chapter?',
+        a: 'Lock in high-weightage formulas + practice 10 problems',
+        b: 'Read the huge low-weightage chapter from page 1',
+        f1: 'A', f2: 'A', f3: 'equal'
+      },
+      {
+        q: 'Friends calling for a 1-hour evening outing right before unfinished tuition homework:',
+        a: 'Finish homework in 60 mins NOW, meet friends after/weekend',
+        b: 'Go out now and "try doing homework late at 11 PM"',
+        f1: 'A', f2: 'A', f3: 'A'
+      }
+    ];
+
+    const spotState = {
+      f1: 'A',
+      f2: 'A',
+      f3: 'A',
+      raf: null,
+      startMs: 0,
+      active: false,
+      q: '',
+      optA: '',
+      optB: ''
+    };
+
+    function loadSpotPreset(idx) {
+      const p = SPOT_PRESETS[idx];
+      document.getElementById('spotQuestion').value = p.q;
+      document.getElementById('spotOptA').value = p.a;
+      document.getElementById('spotOptB').value = p.b;
+      ['f1', 'f2', 'f3'].forEach(f => {
+        spotState[f] = p[f];
+        const group = document.querySelector(`[data-factor="${f}"]`);
+        const btns = group.querySelectorAll('.factor-btn');
+        btns[0].classList.toggle('active', p[f] === 'A');
+        btns[1].classList.toggle('active', p[f] === 'equal');
+        btns[2].classList.toggle('active', p[f] === 'B');
+      });
+      sfxLockIn();
+    }
+
+    function setSpotFactor(factor, val, btnEl) {
+      spotState[factor] = val;
+      btnEl.parentElement.querySelectorAll('.factor-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    function resetSpotView() {
+      clearAllTimers();
+      spotState.active = false;
+      document.getElementById('spotSetupPanel').style.display = 'block';
+      document.getElementById('spotLivePanel').style.display = 'none';
+    }
+
+    function launchSpotClock() {
+      getAudioCtx();
+      spotState.q = (document.getElementById('spotQuestion').value || '').trim() || 'Pick the better option right now!';
+      spotState.optA = (document.getElementById('spotOptA').value || '').trim() || 'Option A';
+      spotState.optB = (document.getElementById('spotOptB').value || '').trim() || 'Option B';
+
+      document.getElementById('spotSetupPanel').style.display = 'none';
+      const liveEl = document.getElementById('spotLivePanel');
+      liveEl.style.display = 'block';
+      liveEl.classList.remove('danger-pulse');
+
+      liveEl.innerHTML = `
+        <div class="timer-header">
+          <div class="turn-banner">🔥 NO "TELL YOU LATER" — LOCK ONE IN 10s!</div>
+          <div class="clock-readout" id="spotClockText">10.0s</div>
+        </div>
+        <div class="timer-track">
+          <div class="timer-fill" id="spotClockFill"></div>
+        </div>
+        <div class="scenario-context" style="font-size:1.1rem; font-weight:700;">
+          ${escapeHtml(spotState.q)}
+        </div>
+        <div class="options-grid">
+          <button class="option-btn" onclick="resolveSpotChoice('A')">
+            <span class="option-key">A</span>
+            <span class="option-text">${escapeHtml(spotState.optA)}</span>
+          </button>
+          <button class="option-btn" onclick="resolveSpotChoice('B')">
+            <span class="option-key">B</span>
+            <span class="option-text">${escapeHtml(spotState.optB)}</span>
+          </button>
+        </div>
+      `;
+
+      spotState.active = true;
+      spotState.startMs = performance.now();
+      let lastSec = 10;
+
+      function tickSpot(now) {
+        if (!spotState.active) return;
+        const remMs = Math.max(0, 10000 - (now - spotState.startMs));
+        const remSec = remMs / 1000;
+        const txt = document.getElementById('spotClockText');
+        const fill = document.getElementById('spotClockFill');
+
+        if (txt) txt.textContent = remSec.toFixed(1) + 's';
+        if (fill) fill.style.width = (remMs / 100) + '%';
+
+        const whole = Math.ceil(remSec);
+        if (whole < lastSec && whole > 0) {
+          lastSec = whole;
+          sfxTick(whole <= 4);
+        }
+
+        if (remSec <= 3.5) {
+          if (txt) txt.className = 'clock-readout critical';
+          if (fill) fill.className = 'timer-fill critical';
+          liveEl.classList.add('danger-pulse');
+        }
+
+        if (remMs <= 0) {
+          resolveSpotChoice('TIMEOUT');
+        } else {
+          spotState.raf = requestAnimationFrame(tickSpot);
+        }
+      }
+      spotState.raf = requestAnimationFrame(tickSpot);
+    }
+
+    function resolveSpotChoice(pick) {
+      if (!spotState.active) return;
+      spotState.active = false;
+      clearAllTimers();
+      const liveEl = document.getElementById('spotLivePanel');
+      liveEl.classList.remove('danger-pulse');
+
+      const elapsed = Math.min(10, Math.max(0.2, (performance.now() - spotState.startMs) / 1000));
+
+      // Score objective priority from the 3 reality-check filters
+      let scoreA = 0, scoreB = 0;
+      if (spotState.f1 === 'A') scoreA += 2; else if (spotState.f1 === 'B') scoreB += 2;
+      if (spotState.f2 === 'A') scoreA += 1.5; else if (spotState.f2 === 'B') scoreB += 1.5;
+      if (spotState.f3 === 'A') scoreA += 1; else if (spotState.f3 === 'B') scoreB += 1;
+
+      const recommended = scoreA > scoreB ? 'A' : (scoreB > scoreA ? 'B' : 'TIE');
+      const recText = recommended === 'A' ? spotState.optA : (recommended === 'B' ? spotState.optB : 'Either option works — just commit 100%!');
+
+      let verdictHtml = '';
+      if (pick === 'TIMEOUT') {
+        sfxTimeout();
+        verdictHtml = `
+          <div class="timeout-alert">
+            <strong>⏰ 10.0s EXPIRED — HESITATION SPOTTED!</strong><br/>
+            Waiting didn't create a magical 3rd option! Based on irreversibility &amp; recovery rules, the clear winner is:
+            <strong>${escapeHtml(recText)}</strong>. Lock it right now and stop carrying mental stress!
+          </div>
+        `;
+      } else {
+        const pickedLabel = pick === 'A' ? spotState.optA : spotState.optB;
+        if (recommended === 'TIE' || pick === recommended) {
+          sfxOptimal();
+          verdictHtml = `
+            <div class="reveal-option tier-optimal" style="margin-bottom:14px;">
+              <div class="tier-badge" style="display:inline-block; margin-bottom:6px;">★ NAILED IT IN ${elapsed.toFixed(1)} SECONDS!</div>
+              <div style="font-size:1.05rem; font-weight:800;">Locked In: ${escapeHtml(pickedLabel)}</div>
+              <div class="reveal-why">
+                Proof that your brain ALREADY knows the right priority in ${elapsed.toFixed(1)}s when you cut out overthinking! It protects the harder-to-recover door while keeping the other side manageable.
+              </div>
+            </div>
+          `;
+        } else {
+          sfxLockIn();
+          verdictHtml = `
+            <div class="reveal-option tier-trap" style="margin-bottom:14px;">
+              <div class="tier-badge" style="display:inline-block; margin-bottom:6px;">⚡ DECIDED IN ${elapsed.toFixed(1)}s — CHECK THE ONE-WAY DOOR!</div>
+              <div style="font-size:1rem; font-weight:700;">You tapped: ${escapeHtml(pickedLabel)}</div>
+              <div class="reveal-why">
+                Great job deciding fast! However, based on the <strong>Irreversible Loss &amp; Recovery Rule</strong>, <strong>"${escapeHtml(recText)}"</strong> scores higher (${Math.max(scoreA, scoreB)} vs ${Math.min(scoreA, scoreB)}) because skipping it is much harder to fix later.
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      liveEl.innerHTML = `
+        <h3 class="scenario-title">10-Second Spot-Check Verdict</h3>
+        ${verdictHtml}
+        <div class="btn-row">
+          <button class="primary-cta" style="max-width:280px;" onclick="launchSpotClock()">
+            RUN 10s CLOCK AGAIN ↻
+          </button>
+          <button class="secondary-btn" onclick="resetSpotView()">
+            Edit Dilemma / Try Another
+          </button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TAB 4: STATS & HISTORY RENDERER
+       ========================================================================= */
+    function renderStatsTab() {
+      const history = safeStorage.get('split_second_history', []);
+      const container = document.getElementById('statsPanelContent');
+      if (!history.length) {
+        container.innerHTML = `
+          <div class="history-empty">
+            <p style="font-size:1rem; font-weight:700; color:var(--text-soft); margin-bottom:8px;">No Completed Matches Yet</p>
+            <p style="font-size:0.88rem; margin-bottom:18px;">Complete a 5-round High-Pressure Duel to log your decision speeds and accuracy!</p>
+            <button class="primary-cta" style="max-width:260px; margin:0 auto;" onclick="switchTab('arena')">Go to Play Arena →</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="panel-title">
+          <span>Recent Matches (${history.length})</span>
+          <button class="quit-btn" onclick="clearHistory()">Clear Log</button>
+        </div>
+        ${history.map(item => `
+          <div class="history-item">
+            <div>
+              <div style="font-weight:700; font-size:0.94rem;">${escapeHtml(item.summary)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+                ${escapeHtml(item.mode)} · Clock: ${escapeHtml(item.clock)}
+              </div>
+            </div>
+            <span class="cat-count">${escapeHtml(item.date)}</span>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function clearHistory() {
+      safeStorage.set('split_second_history', []);
+      renderStatsTab();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* Keyboard Shortcuts for Rapid Desktop Play */
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      if (spotState.active) {
+        const k = e.key.toLowerCase();
+        if (k === 'a' || k === '1') {
+          e.preventDefault();
+          resolveSpotChoice('A');
+        } else if (k === 'b' || k === '2') {
+          e.preventDefault();
+          resolveSpotChoice('B');
+        }
+        return;
+      }
+
+      if (state.phase === 'clock') {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          submitChoice(Number(e.key) - 1);
+        }
+      } else if (state.phase === 'briefing' && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault();
+        startClockPhase();
+      } else if (state.phase === 'handoff' && (e.key === ' ' || e.key === 'Enter')) {
+        const btn = document.getElementById('handoffStartBtn');
+        if (!btn || !btn.disabled) {
+          e.preventDefault();
+          startClockPhase();
+        }
+      } else if (state.phase === 'reveal' && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault();
+        nextRound();
+      }
+    });
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
